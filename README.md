@@ -2,6 +2,14 @@
 
 **An alien is trying to talk to you. Learn its language.**
 
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen)](#verifying-it-yourself)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![No API key](https://img.shields.io/badge/API%20key-not%20required-blue)](#quickstart)
+
+> **120-word invented languages** · **6 possible word orders** · **2,000-sentence round-trip verified** · **5 missions** · **4 endings** · **0 API keys required**
+
 An AI alien has landed. It is curious, emotional and desperate to communicate, but it speaks a language no human has ever heard, *invented fresh for every player*. There is no translator. You learn the way a child does: it points at things and names them, repeats itself when you're lost, corrects your grammar, gets frustrated, gets delighted. Five missions depend on real communication, ending with a question you must answer **in its language**. Fluency and trust decide the ending. Every seed is a different language, so no walkthrough can save you.
 
 ![First words: pointing at objects to learn their names](docs/first-words.png)
@@ -11,8 +19,6 @@ An AI alien has landed. It is curious, emotional and desperate to communicate, b
 | ![trade](docs/trade.png) | ![warning](docs/warning.png) | ![rescue](docs/rescue.png) |
 
 ![Ending and shareable result card](docs/ending.png)
-
-> 🎬 *GIF placeholder: a 20-second capture of the first two minutes of play (`docs/first-contact.gif`) belongs here.*
 
 ---
 
@@ -87,6 +93,17 @@ Seed 2026 renders the same last sentence as `au hauraut na khat`. Run `python -m
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    B["Browser<br/>one static page · SVG alien · WebAudio voice"] -->|JSON| A["FastAPI<br/>app.py"]
+    A --> G["Game orchestrator<br/>contact/game.py"]
+    G --> L["Language engine<br/>phonology · grammar · realize/parse"]
+    G --> AL["Alien agent<br/>personality · emotions · teaching"]
+    G --> M["Missions<br/>First Words → The Question"]
+    G --> P["Phrasebook<br/>heard → hunch → confirmed"]
+    A -.->|optional, flavour only| GM["Gemini<br/>English dossier text"]
+```
+
 ```
 app.py                 FastAPI: game lifecycle + action endpoints, JSON autosaves
 contact/language.py    phonology, lexicon, grammar, realize/parse, English glosses
@@ -125,6 +142,13 @@ The auto-player is a *fair learner*. It only decodes sentences whose words its p
 - Dialects: two aliens from one seed whose languages share roots but differ in sound changes.
 - A "linguist mode" that shows the full grammar after the ending, so you can compare it with what you inferred.
 - Localised UI (the alien language is already language-neutral).
+
+## Contributing
+
+Issues and pull requests are welcome. The bar: the language must stay real
+(`parse(realize(m)) == m` for every well-formed meaning), the game must stay
+playable with no API key, and every claim in this README must come from an
+actual run. Run `pytest` and `python -m tools.autoplay 42` before submitting.
 
 ## License
 
