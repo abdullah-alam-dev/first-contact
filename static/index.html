@@ -319,7 +319,36 @@ let GID = null, S = null, tab = "words", busy = false, lastAct = Date.now(), voi
 let prevTok = {}, freshWords = new Set(), offerSel = {}, acIdx = 0, acList = [];
 
 /* ============================== API ============================== */
+/* Static mode (GitHub Pages): the build flips FC_STATIC and lists the Python files. The engine then
+   runs in the browser via Pyodide, through web.handle(method, path, body), and saves go to localStorage. */
+const STATIC = /*FC_STATIC*/false, PY_FILES = /*FC_FILES*/[], PY_VER = /*FC_VER*/"dev";
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+let pyEngine = null;
+function engine() {
+  return pyEngine = pyEngine || (async () => {
+    await new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = PYODIDE + "pyodide.js"; s.onload = ok; s.onerror = () => fail(new Error("could not load Pyodide"));
+      document.head.appendChild(s);
+    });
+    const py = await loadPyodide({indexURL: PYODIDE});
+    py.FS.mkdirTree("/app/contact");
+    await Promise.all(PY_FILES.map(async f => {
+      const r = await fetch(`${f}?v=${PY_VER}`);
+      if (!r.ok) throw new Error(`could not load ${f}`);
+      py.FS.writeFile(`/app/${f}`, await r.text());
+    }));
+    py.runPython("import sys; sys.path.insert(0, '/app')");
+    return py.pyimport("web");
+  })();
+}
 async function api(path, body) {
+  if (STATIC) {
+    const web = await engine();
+    const res = JSON.parse(web.handle(body === undefined ? "GET" : "POST", path, body === undefined ? null : JSON.stringify(body)));
+    if (res.status !== 200) throw new Error(res.detail);
+    return res.data;
+  }
   const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
   if (!r.ok) throw new Error(await r.text());
   return r.json();
@@ -332,7 +361,7 @@ async function act(kind, body = {}) {
   finally { busy = false; }
 }
 function handle(res) {
-  GID = res.game_id || GID;
+  GID = res.game_id || GID; lastAct = Date.now();  // the quiet-player timer counts from the alien's latest reply
   localStorage.setItem("fc_game", GID);
   const firstTime = !S;
   S = res.state;
@@ -640,7 +669,7 @@ function showEnding() {
   $("#dl").onclick = downloadCard;
   if (new URLSearchParams(location.search).get("card")) { const img = new Image(); img.src = makeCard().toDataURL(); img.style.cssText = "width:100%;border-radius:12px;margin-top:18px"; $("#card").appendChild(img); }
   $("#cp").onclick = () => { navigator.clipboard?.writeText(shareText()); $("#cp").textContent = "Copied ✓"; };
-  $("#again2").onclick = () => { localStorage.removeItem("fc_game"); location.href = "/"; };
+  $("#again2").onclick = () => { localStorage.removeItem("fc_game"); location.href = location.pathname; };
   $("#stay").onclick = () => { el.style.display = "none"; };
 }
 function shareText() {
@@ -701,7 +730,11 @@ async function boot() {
     if (e.isTrusted) { gestured = true; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
     enter(await api("/api/new", {seed: $("#seedIn").value.trim() || null}));
   };
-  if (q.get("autostart")) $("#begin").click();
+  if (!STATIC) { if (q.get("autostart")) $("#begin").click(); return; }
+  const b = $("#begin"), label = b.textContent;
+  b.disabled = true; b.textContent = "Waking the engine…";
+  engine().then(() => { b.disabled = false; b.textContent = label; if (q.get("autostart")) b.click(); })
+    .catch(e => { console.error(e); b.textContent = "The engine failed to load. Reload the page."; });
 }
 boot();
 </script>
