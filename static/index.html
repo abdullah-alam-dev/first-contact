@@ -425,8 +425,10 @@ function flashSkin(color) {
 
 /* ============================== VOICE ============================== */
 const VOWEL_ST = {a: 0, e: 3, i: 7, o: -2, u: -5, y: 5};
+let gestured = false;
+["pointerdown", "keydown"].forEach(ev => addEventListener(ev, () => { gestured = true; if (actx && actx.state === "suspended") actx.resume(); }));
 function speak(text, em, voice, slow) {
-  if (!voiceOn) return 0;
+  if (!voiceOn || !gestured) return 0;
   actx = actx || new (window.AudioContext || window.webkitAudioContext)();
   const syl = text.replace(/·/g, " ").match(/[^aeiouy\s]*[aeiouy]+[^aeiouy\s]*(?=[^aeiouy\s]*[aeiouy]|\s|$)/g) || [text];
   const base = 190 * voice * (1 + em.fear / 260) * (em.patience < 30 ? .85 : 1), dur = slow ? .24 : .12;
@@ -694,9 +696,9 @@ async function boot() {
     try { const st = await api(`/api/game/${saved}`); $("#intro").style.display = "none"; $("#app").classList.add("on"); handle({game_id: saved, lines: st.state.log.filter(l => l.speaker === "alien").slice(-1), state: st.state}); return; } catch {}
   }
   if (q.get("seed")) $("#seedIn").value = q.get("seed");
-  $("#begin").onclick = async () => {
+  $("#begin").onclick = async e => {
     $("#begin").disabled = true; $("#begin").textContent = "Listening…";
-    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+    if (e.isTrusted) { gestured = true; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
     enter(await api("/api/new", {seed: $("#seedIn").value.trim() || null}));
   };
   if (q.get("autostart")) $("#begin").click();
