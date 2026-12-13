@@ -29,6 +29,10 @@ def run(url: str, seed, headless: bool = True, shots: Path | None = None) -> dic
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=headless)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
+        # The alien speaks up on its own after 16 s of silence. That depends on wall-clock time, so the
+        # mirror can't predict it; switch that one timer off (idle is covered by the unit and API tests).
+        page.add_init_script("""{ const si = window.setInterval;
+            window.setInterval = (f, ms, ...a) => String(f).includes('act("idle")') ? 0 : si(f, ms, ...a); }""")
         page.on("console", lambda m: m.type == "error" and errors.append(f"console: {m.text}"))
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("requestfailed", lambda r: errors.append(f"requestfailed: {r.url} {r.failure}"))
@@ -72,9 +76,9 @@ def run(url: str, seed, headless: bool = True, shots: Path | None = None) -> dic
                 sel = f"#ov .arrows button[data-d='{kw['dir']}']"
             elif kind == "repeat":
                 sel = "#again"
-            if kind == "say":
+            if kind == "say":  # type it and press Enter (the autocomplete popup can cover the send button)
                 page.fill("#inp", kw["text"])
-                page.click("#send")
+                page.press("#inp", "Enter")
                 stats["clicks"] += 1
             elif sel and clickable(sel):
                 page.click(sel)
@@ -87,8 +91,10 @@ def run(url: str, seed, headless: bool = True, shots: Path | None = None) -> dic
             out = real_do(kind, **kw)
             want = json.loads(json.dumps(out["state"]))
             page.wait_for_function("!busy", timeout=30_000)
+            t = time.time()
             perform(kind, kw)
             page.wait_for_function(f"S.turn >= {want['turn']} && !busy", timeout=30_000)
+            stats["slowest_s"] = round(max(stats.get("slowest_s", 0), time.time() - t), 2)
             got = page.evaluate("S")
             if got["log"] != want["log"] or got["scores"] != want["scores"]:
                 diff = next((i for i, (a, b) in enumerate(zip(got["log"], want["log"])) if a != b),
@@ -129,7 +135,8 @@ def main():
         r = run(a.url, seed, headless=not a.headed, shots=a.shots)
         e = r["ending"]
         print(f"seed {seed}: engine ready in {r['boot_s']} s; {r['turns']} turns "
-              f"({r['clicks']} real clicks/typing, {r['scripted']} via the page's act())")
+              f"({r['clicks']} real clicks/typing, {r['scripted']} via the page's act()); "
+              f"slowest move {r.get('slowest_s')} s")
         print(f"  missions: {r['missions']}")
         print(f"  ENDING: {e['title']}, fluency {e['fluency']} ({e['grade']}), trust {e['trust']}; "
               f"after reload: {r['resumed']}")

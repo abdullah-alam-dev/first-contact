@@ -9,7 +9,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-67%20passing-2ea44f?logo=pytest&logoColor=white)](#-verify-it-yourself)
+[![Tests](https://img.shields.io/badge/tests-72%20passing-2ea44f?logo=pytest&logoColor=white)](#-verify-it-yourself)
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-8A2BE2)](#-quickstart)
 [![Vanilla JS](https://img.shields.io/badge/frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)](static/index.html)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -18,7 +18,9 @@
 |:---:|:---:|:---:|:---:|:---:|
 | invented fresh per player | SVO · SOV · VSO · VOS · OVS · OSV | every one parses back exactly | First Words → The Question | fluency × trust |
 
-[**▶ Play online**](#-play-online) · [**Quickstart**](#-quickstart) · [**How to play**](#-how-to-play) · [**The language engine**](#-how-the-language-engine-works) · [**API**](#-api)
+## [▶ Play it now, in your browser](https://abdullah-alam-dev.github.io/first-contact/)
+
+[**How it runs online**](#-play-online) · [**Quickstart**](#-quickstart) · [**How to play**](#-how-to-play) · [**The language engine**](#-how-the-language-engine-works) · [**API**](#-api)
 
 <br>
 
@@ -45,7 +47,7 @@ Five missions depend on real communication: a trade, a warning shouted as the gr
 <tr>
 <td align="center">🎯<br><b>Five missions</b><br><sub>Trade, survive a warning, guide a rescue, answer the question that matters.</sub></td>
 <td align="center">🔌<br><b>Runs with no API key</b><br><sub>Fully deterministic and offline. Gemini is optional, for flavour text only.</sub></td>
-<td align="center">🧪<br><b>Tested end to end</b><br><sub>67 tests, plus an auto-player that finishes every mission over the real HTTP API.</sub></td>
+<td align="center">🧪<br><b>Tested end to end</b><br><sub>72 tests, plus an auto-player that finishes every mission over the real HTTP API.</sub></td>
 </tr>
 </table>
 
@@ -84,9 +86,27 @@ That exchange is real gameplay from seed 42. On your seed, every word is differe
 
 ## ▶ Play online
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdullah-alam-dev/first-contact)
+**Live: [https://abdullah-alam-dev.github.io/first-contact/](https://abdullah-alam-dev.github.io/first-contact/)** (free, no sign-up, nothing to install)
 
-The repository includes a [`render.yaml`](render.yaml) blueprint. One click deploys your own copy on Render's free tier, with nothing to configure. Free instances sleep when idle, so the first load can take about a minute.
+The live site is a static GitHub Pages build. The real Python engine runs inside your browser through [Pyodide](https://pyodide.org) (Python compiled to WebAssembly), so there is no server at all:
+
+- `contact/api.py` holds every game route, with no web framework. The FastAPI server (`app.py`) and the browser router (`web.py`) both use it.
+- In the browser, the page calls `web.handle(method, path, body)` instead of `fetch`, and saves go to `localStorage`.
+- The first visit downloads Pyodide (over 10 MB) before the *Begin* button lights up. After that the browser caches it.
+
+Build and preview the static site yourself:
+
+```bash
+python -m tools.build_static dist        # index.html + web.py + contact/*.py
+python -m http.server -d dist 8765       # open http://localhost:8765
+```
+
+Verify any deployment by playing a full game in Chrome (fails on any console, page or network error):
+
+```bash
+pip install playwright
+python -m tools.live_playthrough https://abdullah-alam-dev.github.io/first-contact/ --seed 42
+```
 
 ---
 
@@ -215,7 +235,9 @@ How it shows its feelings in the browser:
 
 ```
 app.py                 FastAPI: game lifecycle, action endpoints, JSON autosaves
+web.py                 browser router for the static build (runs in Pyodide, saves to localStorage)
 contact/
+  api.py               framework-free API router shared by app.py and web.py
   language.py          sounds, vocabulary, grammar, realize/parse, English glosses
   alien.py             personality, emotions, narration, speech
   phrasebook.py        discovery (heard → hunch → confirmed), guesses, grammar breakthroughs
@@ -224,8 +246,7 @@ contact/
   lore.py              local dossier + optional Gemini flavour text
 static/index.html      the whole frontend: HTML/CSS/vanilla JS, SVG alien, WebAudio voice
 tools/                 headless auto-player, live-server playthrough, language sampler
-tests/                 pytest suite (67 tests)
-render.yaml            one-click deploy blueprint for Render
+tests/                 pytest suite (72 tests)
 ```
 
 **Saves can't drift out of sync.** A save is just `{seed, actions}`. Loading replays the actions against the deterministic engine, and games survive a server restart.
@@ -258,7 +279,7 @@ All endpoints use JSON. Each action returns:
 ## 🧪 Verify it yourself
 
 ```bash
-pytest                                        # 67 tests
+pytest                                        # 72 tests
 python -m tools.autoplay 42 2026 --verbose    # a fair learner plays every mission headlessly
 python -m tools.autoplay 42 --skill 0.35      # ...or a careless one (watch the ending change)
 uvicorn app:app --port 8000 &
