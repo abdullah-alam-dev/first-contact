@@ -12,7 +12,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from contact.alien import Alien  # noqa: E402
-from contact.language import Language, english  # noqa: E402
+from contact.language import NP, Language, Meaning, english  # noqa: E402
+
+M = Meaning
+STORY = [M(intj="hello"), M(subj=NP("i"), verb="want", obj=NP("stone", count=3, qual="red")),
+         M(subj=NP("you"), verb="touch", obj=NP("crystal", qual="blue"), neg=True),
+         M(subj=NP("storm"), verb="come", tense="future"), M(subj=NP("storm"), verb="break", obj=NP("ship"), tense="past"),
+         M(subj=NP("we"), verb="leave", obj=NP("home"), tense="past"), M(subj=NP("you"), verb="go", dir="left"),
+         M(subj=NP("you"), verb="see", obj=NP("child"), q=True), M(subj=NP("you"), verb="remember", obj=NP("we"), tense="future", q=True),
+         M(subj=NP("i"), verb="remember", obj=NP("you"), tense="future")]
 
 
 def main():
@@ -21,7 +29,7 @@ def main():
     ap.add_argument("--n", type=int, default=20)
     a = ap.parse_args()
     seed = int(a.seed) if a.seed.lstrip("-").isdigit() else a.seed
-    lang, alien = Language(seed), None
+    lang = Language(seed)
     alien = Alien(lang, seed)
     print(f"Seed {seed}: the {lang.name} language, spoken by {alien.name}, {alien.title}")
     print(f"  consonants: {' '.join(lang.phon.consonants)}   vowels: {' '.join(lang.phon.vowels)}")
@@ -29,7 +37,11 @@ def main():
         print(f"  {rule['title']:<18} {rule['text']}")
     print("\n  Sample words: " + ", ".join(f"{lang.forms[w]} ({w})" for w in
                                          ["hello", "water", "fire", "stone", "want", "go", "child", "remember", "Q", "NEG"]))
-    print()
+    print("\n  Sentences from the game:")
+    for m in STORY:
+        text = lang.text(m)
+        print(f"    {text:<42} {english(m):<36} [{'ok' if lang.parse(text).meaning == m else 'MISMATCH'}]")
+    print("\n  Random sentences (grammatical, not necessarily sensible):")
     rng = random.Random(f"sample:{seed}")
     for i in range(a.n):
         m = lang.random_meaning(rng)

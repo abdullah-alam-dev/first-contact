@@ -541,7 +541,7 @@ class Question(Mission):
         super().__init__(game)
         self.verb, self.tense, self.neg_is_yes, _ = self.rng.choice(QUESTIONS)
         self.q = M(subj=NP("you"), verb=self.verb, obj=NP("we"), tense=self.tense, q=True)
-        self.tries, self.best, self.answer, self.stance = 0, 0.0, None, None
+        self.tries, self.best, self.answer, self.stance, self.answer_en = 0, 0.0, None, None, None
 
     def start(self):
         g, a = self.g, self.a
@@ -585,7 +585,7 @@ class Question(Mission):
         else:
             quality, yes = 0.0, None
         if quality and (quality > self.best or self.tries >= 3 or full):
-            self.best, self.stance, self.answer = quality, yes, p.corrected
+            self.best, self.stance, self.answer, self.answer_en = quality, yes, p.corrected, english(m)
         if quality >= 0.7 or self.tries >= 3:
             g.utterance_score(self.best, weight=3)
             if self.stance:

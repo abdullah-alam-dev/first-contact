@@ -273,7 +273,7 @@ class Game:
         title, text = ENDINGS[key]
         self.ending = {"key": key, "title": title, "text": text.format(gift=gift), "fluency": f, "trust": t,
                        "grade": self.grade(f), "words": len(self.book.confirmed_words), "turns": self.turn,
-                       "answer": q.answer, "language": self.lang.name, "alien": self.alien.name, "seed": self.seed,
+                       "answer": q.answer, "answer_en": q.answer_en, "question_en": english(q.q), "language": self.lang.name, "alien": self.alien.name, "seed": self.seed,
                        "gift_name": gift if key == "kin" else None}
         if key == "kin":
             self.say(M(subj=NP("you"), obj=NP("friend")), gesture="celebrate",

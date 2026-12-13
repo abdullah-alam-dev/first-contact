@@ -166,6 +166,8 @@ _IRREG_PLURAL = {"child": "children", "fish": "fish", "eye": "eyes", "human": "h
 def english_plural(word: str) -> str:
     if word in _IRREG_PLURAL:
         return _IRREG_PLURAL[word]
+    if word.endswith("y") and word[-2] not in "aeiou":
+        return word[:-1] + "ies"
     return word + ("es" if word.endswith(("s", "sh", "ch", "x")) else "s")
 
 
@@ -538,7 +540,7 @@ def np_english(np: NP, obj: bool = False) -> str:
         return _PRON_EN[np.head][obj]
     noun = LEXICON[np.head].gloss
     noun = english_plural(noun) if np.plural else noun
-    det = NUM_WORD[np.count] if np.count else "the"
+    det = NUM_WORD[np.count] if np.count else (None if np.head == "home" and not np.qual else "the")
     return " ".join(x for x in (det, LEXICON[np.qual].gloss if np.qual else None, noun) if x)
 
 

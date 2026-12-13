@@ -91,3 +91,31 @@ def test_full_playthrough_over_api_matches_engine(client):
     st = client.get(f"/api/game/{gid}").json()["state"]
     assert st["ending"]["title"] == learner.g.ending["title"]
     assert all(m["done"] for m in st["missions"])
+
+
+def test_gemini_lore_is_optional_and_sanitized(client, monkeypatch):
+    import io
+    import json
+
+    from contact import lore
+    from contact.game import Game
+    g = Game(3)
+    assert lore.gemini(g) is None  # no key -> no network call at all
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    seen = {}
+
+    def fake_urlopen(req, timeout):
+        seen["prompt"] = json.loads(req.data)["contents"][0]["parts"][0]["text"]
+        body = {"candidates": [{"content": {"parts": [{"text": "**A wanderer** from a dusk world."}]}}]}
+        return io.BytesIO(json.dumps(body).encode())
+
+    monkeypatch.setattr(lore.urllib.request, "urlopen", fake_urlopen)
+    out = lore.backstory(g)
+    assert out["source"] == "gemini" and out["text"] == "DOSSIER — A wanderer from a dusk world."
+    assert "Do NOT invent any alien words" in seen["prompt"] and g.alien.name in seen["prompt"]
+
+    def broken(req, timeout):
+        raise OSError("offline")
+
+    monkeypatch.setattr(lore.urllib.request, "urlopen", broken)
+    assert lore.backstory(g)["source"] == "local"

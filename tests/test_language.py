@@ -118,6 +118,8 @@ def test_english_rendering():
     assert english(Meaning(subj=NP("storm"), verb="break", obj=NP("ship"), tense="past")) == "The storm broke the ship."
     assert english(Meaning(subj=NP("it"), obj=NP("what"), q=True)) == "What is it?"
     assert english(Meaning(intj="hello")) == "Hello."
+    assert english(Meaning(subj=NP("we"), verb="leave", obj=NP("home"), tense="past")) == "We left home."
+    assert english(Meaning(subj=NP("enemy", count=2))) == "Two enemies."
 
 
 def test_slow_speech_separates_syllables():

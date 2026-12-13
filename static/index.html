@@ -633,9 +633,10 @@ function showEnding() {
   $("#card").innerHTML = `<div class="k">First contact · ${esc(e.language)} · seed ${esc(e.seed)}</div><div class="grade">${e.grade}</div>
     <h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>
     <div class="stats"><div><b>${e.fluency}</b>fluency</div><div><b>${e.trust}</b>trust</div><div><b>${e.words}</b>words learned</div><div><b>${e.turns}</b>exchanges</div></div>
-    ${e.answer ? `<div style="font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em">Your answer to its question</div><div class="ans">“${esc(e.answer)}”</div>` : ""}
+    ${e.answer ? `<div style="font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em">Your answer to its question</div><div class="ans">“${esc(e.answer)}”</div><div style="color:var(--dim);font-size:13px;margin-top:2px">It asked: “${esc(e.question_en)}” — you said: “${esc(e.answer_en)}”</div>` : ""}
     <div class="row"><button class="btn gold" id="dl">Download result card</button><button class="btn ghost" id="cp">Copy result</button><button class="btn" id="again2">Meet a new alien</button><button class="btn ghost" id="stay">Keep exploring</button></div>`;
   $("#dl").onclick = downloadCard;
+  if (new URLSearchParams(location.search).get("card")) { const img = new Image(); img.src = makeCard().toDataURL(); img.style.cssText = "width:100%;border-radius:12px;margin-top:18px"; $("#card").appendChild(img); }
   $("#cp").onclick = () => { navigator.clipboard?.writeText(shareText()); $("#cp").textContent = "Copied ✓"; };
   $("#again2").onclick = () => { localStorage.removeItem("fc_game"); location.href = "/"; };
   $("#stay").onclick = () => { el.style.display = "none"; };
@@ -645,6 +646,9 @@ function shareText() {
   return `👽 FIRST CONTACT — I learned ${e.language}, the language of ${e.alien}.\nEnding: ${e.title} · Grade ${e.grade} · Fluency ${e.fluency} · Trust ${e.trust} · ${e.words} words.\n${e.answer ? `My answer: "${e.answer}"\n` : ""}Seed ${e.seed} — same seed, same language. Can you do better?`;
 }
 function downloadCard() {
+  const a = document.createElement("a"); a.download = `first-contact-${S.ending.seed}.png`; a.href = makeCard().toDataURL("image/png"); a.click();
+}
+function makeCard() {
   const e = S.ending, c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
   const g = x.createRadialGradient(840, 200, 40, 600, 315, 800); g.addColorStop(0, "#1b2b52"); g.addColorStop(1, "#03050b");
   x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
@@ -660,8 +664,9 @@ function downloadCard() {
   });
   x.fillStyle = "#ffcf6b"; x.font = "200 150px Segoe UI"; x.fillText(e.grade, 640, 395);
   if (e.answer) { x.fillStyle = "#ffcf6b"; x.font = "28px Consolas, monospace"; x.fillText(`“${e.answer}”`, 70, 480); }
+  if (e.answer_en) { x.fillStyle = "#8796b8"; x.font = "20px Segoe UI"; x.fillText(`(${e.answer_en})`, 70, 515); }
   x.fillStyle = "#8796b8"; x.font = "18px Segoe UI"; x.fillText(`seed ${e.seed} · every seed is a new language · no walkthrough can save you`, 70, 570);
-  const a = document.createElement("a"); a.download = `first-contact-${e.seed}.png`; a.href = c.toDataURL("image/png"); a.click();
+  return c;
 }
 
 /* ============================== BOOT ============================== */
