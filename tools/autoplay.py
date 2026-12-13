@@ -118,7 +118,7 @@ class Learner:
             count = next((nums[w] for w in known if w in nums), 1 + ms.tries % 3)
             qual = next((w for w in known if w in {"red", "blue", "green", "gold"}), None)
             np = NP(nouns[0] if nouns else inv[ms.tries % len(inv)]["noun"], count=count, qual=qual)
-        item = next((x for x in inv if x["noun"] == np.head and (np.qual is None or x["qual"] == np.qual)), inv[0])
+        item = next((x for x in inv if x["noun"] == np.head and x["count"] and (np.qual is None or x["qual"] == np.qual)), inv[0])
         return self.do("offer", items=[{"key": item["key"], "count": np.count or 1}])
 
     def m_warning(self, ui):

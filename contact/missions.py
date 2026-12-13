@@ -139,13 +139,11 @@ class Trade(Mission):
         for noun in ("stone", "fruit", "crystal", "flower"):
             for c in r.sample(colors, 2):
                 self.inventory.append({"key": f"{noun}-{c}", "noun": noun, "qual": c, "count": r.randint(3, 5)})
-        picks = r.sample(self.inventory, 3)
+        # three different kinds of thing, so no request can be starved by an earlier one
+        picks = [r.choice([x for x in self.inventory if x["noun"] == n]) for n in r.sample(["stone", "fruit", "crystal", "flower"], 3)]
         self.requests = [NP(picks[0]["noun"]),
                          NP(picks[1]["noun"], count=r.randint(2, 3)),
                          NP(picks[2]["noun"], count=r.randint(2, 3), qual=picks[2]["qual"])]
-        while self.requests[1].head == self.requests[0].head:  # keep each request distinct
-            p = r.choice(self.inventory)
-            self.requests[1] = NP(p["noun"], count=r.randint(2, 3))
         goods = [("light", None), ("rope", r.choice(colors)), ("crystal", r.choice(colors))]
         self.goods = [NP(n, qual=q) for n, q in goods]
         self.i, self.tries, self.phase = 0, 0, "give"
@@ -182,8 +180,9 @@ class Trade(Mission):
         offered = {}
         for it in items:
             inv = next((x for x in self.inventory if x["key"] == it.get("key")), None)
-            if inv and int(it.get("count", 0)) > 0:
-                offered[(inv["noun"], inv["qual"])] = min(inv["count"], int(it["count"]))
+            n = min(inv["count"], int(it.get("count", 0))) if inv else 0
+            if n > 0:
+                offered[(inv["noun"], inv["qual"])] = n
         total = sum(offered.values())
         nouns = {n for n, _ in offered}
         quals = {q for _, q in offered}

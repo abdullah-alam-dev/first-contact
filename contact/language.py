@@ -474,7 +474,8 @@ class Language:
         elif len(phrases) == 1:
             subj = phrases[0]
         m = Meaning(intj=intj, subj=subj, verb=verb, obj=obj, dir=direction, tense=tense, neg=neg, q=q)
-        canonical = not unknown and len(nps) <= 2 and self.text(m).split() == raw
+        # every action needs an explicit subject: "go left" alone is understood, but corrected
+        canonical = not unknown and len(nps) <= 2 and not (verb and subj is None) and self.text(m).split() == raw
         if not canonical and verb:
             m = self._repair(m)
         words = [w for w, _ in items]
