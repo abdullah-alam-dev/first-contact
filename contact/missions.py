@@ -172,7 +172,7 @@ class Trade(Mission):
 
     def ui(self):
         return {"mode": "trade" if self.phase == "give" else "ask",
-                "inventory": [{k: v for k, v in it.items() if k != "noun"} | {"icon": it["noun"]} for it in self.inventory],
+                "inventory": [{"key": it["key"], "count": it["count"], "icon": it["noun"], "color": it["qual"]} for it in self.inventory],
                 "goods": [{"icon": np.head, "color": np.qual} for np in self.goods] if self.phase == "ask" else []}
 
     def on_offer(self, items):

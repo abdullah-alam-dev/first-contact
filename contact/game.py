@@ -18,17 +18,17 @@ M = Meaning
 COLORS = ["red", "blue", "green", "gold"]
 # id, noun, quality (None = random colour), count range, fact sentence taught on repeated pointing, x%, y%
 SCENE = [
-    ("ship", "ship", "broken", (1, 1), M(subj=NP("storm"), verb="break", obj=NP("ship"), tense="past"), 76, 40),
-    ("star", "star", "bright", (1, 1), M(subj=NP("we"), verb="leave", obj=NP("home"), tense="past"), 62, 8),
-    ("fire", "fire", "hot", (1, 1), M(subj=NP("fire"), verb="hurt", obj=NP("hand")), 40, 72),
-    ("water", "water", "cold", (1, 1), M(subj=NP("we"), verb="drink", obj=NP("water")), 12, 80),
-    ("stone", "stone", None, (2, 4), M(subj=NP("you"), verb="throw", obj=NP("stone")), 26, 86),
-    ("crystal", "crystal", None, (1, 2), M(subj=NP("i"), verb="like", obj=NP("crystal")), 88, 78),
-    ("fruit", "fruit", None, (2, 5), M(subj=NP("we"), verb="eat", obj=NP("fruit")), 60, 86),
-    ("flower", "flower", None, (1, 3), M(subj=NP("i"), verb="want", obj=NP("flower")), 6, 60),
-    ("tree", "tree", "big", (1, 1), M(subj=NP("i"), verb="see", obj=NP("tree")), 18, 36),
-    ("rope", "rope", None, (1, 1), M(subj=NP("you"), verb="hold", obj=NP("rope")), 48, 90),
-    ("light", "light", "bright", (1, 1), M(subj=NP("light"), verb="help", obj=NP("we")), 88, 56),
+    ("ship", "ship", "broken", (1, 1), M(subj=NP("storm"), verb="break", obj=NP("ship"), tense="past"), 80, 40),
+    ("star", "star", "bright", (1, 1), M(subj=NP("we"), verb="leave", obj=NP("home"), tense="past"), 64, 9),
+    ("fire", "fire", "hot", (1, 1), M(subj=NP("fire"), verb="hurt", obj=NP("hand")), 57, 80),
+    ("water", "water", "cold", (1, 1), M(subj=NP("we"), verb="drink", obj=NP("water")), 15, 84),
+    ("stone", "stone", None, (2, 4), M(subj=NP("you"), verb="throw", obj=NP("stone")), 27, 91),
+    ("crystal", "crystal", None, (1, 2), M(subj=NP("i"), verb="like", obj=NP("crystal")), 93, 76),
+    ("fruit", "fruit", None, (2, 5), M(subj=NP("we"), verb="eat", obj=NP("fruit")), 70, 90),
+    ("flower", "flower", None, (1, 3), M(subj=NP("i"), verb="want", obj=NP("flower")), 6, 68),
+    ("tree", "tree", "big", (1, 1), M(subj=NP("i"), verb="see", obj=NP("tree")), 21, 62),
+    ("rope", "rope", None, (1, 1), M(subj=NP("you"), verb="hold", obj=NP("rope")), 85, 92),
+    ("light", "light", "bright", (1, 1), M(subj=NP("light"), verb="help", obj=NP("we")), 64, 58),
 ]
 ENGLISH_HINTS = {"the", "a", "is", "what", "hello", "hi", "yes", "no", "you", "i", "me", "and", "it", "this", "want",
                  "give", "go", "please", "help", "stop", "are", "do", "my", "your", "name", "thanks", "friend"}

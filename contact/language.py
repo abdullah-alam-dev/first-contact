@@ -260,7 +260,8 @@ class Phonology:
             if slot == "C":
                 out += rng.choice(self.codas if out else self.consonants)
             else:
-                out += rng.choice(self.vowels if not out.endswith(tuple("aeiou")) else [v for v in self.vowels if len(v) == 1])
+                after_vowel = out.endswith(tuple("aeiou"))
+                out += rng.choice(self.vowels if not after_vowel else [v for v in self.vowels if len(v) == 1 and v != out[-1]])
         return out
 
     def word(self, rng: random.Random, nsyl: int) -> list[str]:
@@ -269,6 +270,7 @@ class Phonology:
 
 # ----------------------------------------------------------------------------- grammar
 
+_TRIPLE = re.compile(r"(.)\1\1")
 ORDERS = ("SVO", "SOV", "VSO", "VOS", "OVS", "OSV")
 
 
@@ -315,9 +317,8 @@ class Language:
         self.grammar = Grammar(
             order=rng.choice(ORDERS), adj_after=rng.random() < 0.5, num_after=rng.random() < 0.35,
             q_initial=rng.random() < 0.5, plural=rng.choice(["suffix", "suffix", "prefix", "redup"]),
-            affix="".join(self.phon.word(rng, 1)), vc_order=tuple(vc))
-        if len(self.grammar.affix) < 2:
-            self.grammar.affix += rng.choice([v for v in self.phon.vowels if len(v) == 1])
+            affix=rng.choice(self.phon.consonants) + rng.choice([v for v in self.phon.vowels if len(v) == 1]),
+            vc_order=tuple(vc))
         self.forms: dict[str, str] = {}       # word id -> surface form
         self.syllables: dict[str, list[str]] = {}
         self.plurals: dict[str, str] = {}     # noun id -> plural form
@@ -330,7 +331,8 @@ class Language:
                 syl = self.phon.word(rng, n)
                 form = "".join(syl)
                 plural = self._pluralize(syl) if spec.cat == "noun" else None
-                if len(form) < 2 or form in used or (plural and (plural in used or plural == form)):
+                bad = _TRIPLE.search(form + " " + (plural or ""))
+                if bad or len(form) < 2 or form in used or (plural and (plural in used or plural == form)):
                     continue
                 break
             else:  # pragma: no cover - the inventory is far larger than the lexicon

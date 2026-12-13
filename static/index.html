@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRST CONTACT — learn its language</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307101f'/%3E%3Cellipse cx='11' cy='15' rx='4' ry='6' fill='%237cf'/%3E%3Cellipse cx='21' cy='15' rx='4' ry='6' fill='%237cf'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#04060d;--panel:rgba(10,16,30,.78);--line:rgba(140,180,255,.14);--text:#dfe8ff;--dim:#8796b8;--accent:#7fe3ff;
+  --gold:#ffcf6b;--good:#7dffb2;--bad:#ff6b81;--hue:200;--skin:hsl(var(--hue) 70% 58%);--skin2:hsl(var(--hue) 60% 30%);
+  --glow:.5;--pupil:1;--crouch:0px;--frond:0deg;--sat:1;--flash:transparent;--mono:"Cascadia Code","Consolas","SF Mono",monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:56px 1fr 232px;height:100vh;opacity:0;transition:opacity 1.6s}
+#app.on{opacity:1}
+/* ---------- top bar */
+#top{grid-column:1/3;display:flex;align-items:center;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);background:linear-gradient(#070b16,#050810);z-index:5}
+.logo{font-weight:800;letter-spacing:.32em;font-size:13px;color:var(--accent);text-shadow:0 0 12px #5cf8}
+#who{color:var(--dim);font-size:13px}#who b{color:var(--text)}
+#pips{display:flex;gap:6px;margin-left:auto}
+.pip{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:20px;color:var(--dim);white-space:nowrap}
+.pip.now{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px #5cf4}.pip.done{color:var(--good);border-color:#7dffb255}
+.meter{width:118px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.meter .bar{height:6px;border-radius:4px;background:#ffffff12;margin-top:4px;overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+#mFl .fill{background:linear-gradient(90deg,#4d8dff,var(--accent))}#mTr .fill{background:linear-gradient(90deg,#ff8a5c,var(--gold))}
+#sound{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--dim)}
+/* ---------- scene */
+#scene{position:relative;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 50% 120%,#1b2a4a 0%,#0a1224 45%,#04060d 80%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.aurora{position:absolute;left:-20%;right:-20%;top:-10%;height:55%;background:radial-gradient(ellipse at 30% 60%,hsla(var(--hue),90%,60%,.16),transparent 60%),radial-gradient(ellipse at 70% 40%,hsla(calc(var(--hue) + 60),90%,60%,.12),transparent 55%);filter:blur(30px);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(8%) scaleY(1.15)}}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+#mission,#ov,#subtitle{z-index:3}
+#scene.night::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 40% 60%,transparent 30%,#000c 100%);pointer-events:none;transition:opacity 2s}
+.pool{position:absolute;left:40%;bottom:2%;width:34%;height:16%;transform:translateX(-50%);background:radial-gradient(ellipse,hsla(var(--hue),100%,70%,calc(.12 + var(--glow)*.25)),transparent 70%);pointer-events:none}
+.firelight{position:absolute;width:26%;height:22%;transform:translate(-50%,-55%);background:radial-gradient(ellipse,#ff8a3c33,transparent 70%);animation:fl 2.2s ease-in-out infinite alternate;pointer-events:none}@keyframes fl{to{opacity:.6;transform:translate(-50%,-55%) scale(1.08)}}
+.fly{position:absolute;width:3px;height:3px;border-radius:50%;background:#bff;box-shadow:0 0 8px 2px #7fe3ff88;animation:fly 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fly{33%{transform:translate(30px,-24px);opacity:.3}66%{transform:translate(-18px,-50px)}100%{transform:translate(12px,-10px);opacity:.9}}
+.fog{position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:linear-gradient(transparent,#0b1428cc);pointer-events:none}
+.obj{position:absolute;transform:translate(-50%,-50%);cursor:crosshair;transition:filter .3s,transform .3s;filter:drop-shadow(0 0 6px #0008)}
+.obj:hover{filter:drop-shadow(0 0 14px #9df) brightness(1.2);transform:translate(-50%,-52%) scale(1.06)}
+.obj::after{content:"";position:absolute;inset:-14px;border:1px dashed #9df0;border-radius:50%;transition:.3s}
+.obj:hover::after{border-color:#9df8}
+.obj.pointed::after{border:2px solid var(--gold);animation:ring 1s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+.obj.quiz::after{border:2px solid var(--accent);animation:ring 1.2s ease-out infinite}
+.flick{animation:flick .25s infinite alternate;transform-origin:50% 100%}@keyframes flick{to{transform:scaleY(1.08) skewX(2deg)}}
+.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.55;transform:scale(.85)}}
+.smoke{animation:smk 4s linear infinite;opacity:0}@keyframes smk{0%{transform:translateY(0);opacity:.0}20%{opacity:.5}100%{transform:translateY(-40px) scale(2);opacity:0}}
+.blinkl{animation:bl 1.4s steps(1) infinite}@keyframes bl{50%{opacity:.15}}
+/* ---------- alien */
+#alienWrap{position:absolute;left:40%;bottom:5%;height:70%;aspect-ratio:240/400;transform:translateX(-50%);filter:saturate(var(--sat));transition:filter 1.5s;pointer-events:none}
+#alien{width:100%;height:100%;overflow:visible}
+#alien .skin{fill:url(#skinGrad)}#alien .dark{fill:var(--skin2)}
+#alien *{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#body{transform-origin:120px 390px;transform:translateY(var(--crouch));animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(var(--crouch)) scaleY(1.018)}}
+#head{transform-origin:120px 168px}
+#fronds path{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--frond))}
+#fronds{animation:sway 5s ease-in-out infinite;transform-origin:120px 60px}@keyframes sway{50%{transform:rotate(2deg)}}
+.pupil{transform-box:fill-box;transform-origin:50% 50%;transform:scale(var(--pupil))}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 6s infinite}
+@keyframes blink{0%,96%,100%{transform:scaleY(0)}98%{transform:scaleY(1)}}
+.tip{fill:hsl(var(--hue) 100% 75%);filter:blur(.4px);opacity:calc(.4 + var(--glow))}
+#aura{fill:hsla(var(--hue),100%,70%,calc(var(--glow)*.35));filter:blur(18px)}
+#flashO{fill:var(--flash);opacity:0;mix-blend-mode:color;pointer-events:none}
+#alienWrap.flash #flashO{animation:flashA 1.6s ease-out}@keyframes flashA{15%,60%{opacity:.85}100%{opacity:0}}
+#armR,#armR2{transform-origin:158px 196px}#armL,#armL2{transform-origin:82px 196px}
+.g-wave #armR{animation:wave .5s ease-in-out 3 alternate}@keyframes wave{from{transform:rotate(-130deg)}to{transform:rotate(-160deg)}}
+.g-point-r #armR{transform:rotate(-70deg)}.g-point-l #armL{transform:rotate(70deg)}
+.g-nod #head{animation:nod .35s ease-in-out 2 alternate}@keyframes nod{to{transform:translateY(8px) rotate(4deg)}}
+.g-shake #head{animation:shk .18s ease-in-out 4 alternate}@keyframes shk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.g-tilt #head,.mood-curious #head{transform:rotate(-9deg)}
+.g-bow #body{transform:rotate(9deg) translateY(10px)}
+.g-celebrate #body{animation:hop .42s ease-out 3}@keyframes hop{50%{transform:translateY(-26px)}}
+.g-celebrate #armR,.g-celebrate #armL{transform:rotate(0)}.g-celebrate #armR{transform:rotate(-150deg)}.g-celebrate #armL{transform:rotate(150deg)}
+.g-reach #armR{transform:rotate(-55deg)}.g-give #armR,.g-give #armL{transform:rotate(-40deg)}
+.g-afraid #body,.g-recoil #body{animation:tremble .09s linear 10}@keyframes tremble{50%{transform:translate(2px,var(--crouch))}}
+.g-stop #armR{transform:rotate(-95deg)}.g-plead #armR{transform:rotate(-35deg)}.g-plead #armL{transform:rotate(35deg)}
+.g-tap #armR2{animation:tap .25s 4 alternate}@keyframes tap{to{transform:rotate(-30deg)}}
+.g-dir-left #armL{transform:rotate(95deg)}.g-dir-right #armR{transform:rotate(-95deg)}.g-dir-up #armR{transform:rotate(-175deg)}.g-dir-down #armR2{transform:rotate(-20deg)}
+.g-sad #head{transform:rotate(6deg) translateY(6px)}.g-call #armR{transform:rotate(-120deg)}
+.mood-afraid #fronds path{transform:rotate(calc(var(--frond) * -1)) scaleY(.7)}
+.mood-delighted #body{animation:breathe 1.2s ease-in-out infinite}
+.talking #mouthOpen{animation:talk .16s infinite alternate}@keyframes talk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+#mouthOpen{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(0)}
+/* ---------- overlays in scene */
+#mission{position:absolute;left:18px;top:16px;width:300px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px)}
+#mission .k{font-size:10px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+#mission h2{margin:2px 0 4px;font-size:19px;font-weight:700}
+#mission p{margin:0 0 10px;color:var(--dim);font-size:13px}
+.goal{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:5px 0}
+.goal i{flex:none;width:15px;height:15px;border:1.5px solid var(--dim);border-radius:4px;margin-top:2px}
+.goal.ok i{background:var(--good);border-color:var(--good);box-shadow:0 0 10px #7dffb288}.goal.ok span{color:var(--dim);text-decoration:line-through}
+.goal small{color:var(--accent);margin-left:4px}
+#subtitle{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(760px,90%);text-align:center;pointer-events:none}
+#subtitle .say{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:10px 22px;background:#020409b0;border-radius:14px;border:1px solid var(--line)}
+#subtitle .narr{margin-top:8px;color:#b9c6e6;font-style:italic;font-size:14px;text-shadow:0 1px 6px #000}
+.tok{display:inline-flex;flex-direction:column;align-items:center}
+.tok .f{font-family:var(--mono);font-size:24px;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px hsla(var(--hue),100%,70%,.7)}
+.tok .g{font-size:11px;letter-spacing:.06em;min-height:15px;color:var(--dim)}
+.tok.confirmed .g{color:var(--good)}.tok.hunch .g,.tok.guessed .g{color:var(--gold);opacity:.85}
+.tok.reveal .g{animation:reveal 1.8s ease-out}@keyframes reveal{from{opacity:0;filter:blur(6px);transform:translateY(4px)}}
+.tok.new .f{animation:syl .5s ease-out both}@keyframes syl{from{opacity:0;filter:blur(8px)}}
+.panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(10px);animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+#ov{position:absolute;right:18px;top:16px;width:330px}
+#ov h3{margin:0 0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.item{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:11px;color:var(--dim)}
+.item.sel{border-color:var(--gold);box-shadow:0 0 12px #ffcf6b55}
+.item svg{width:44px;height:40px}.item .st{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:2px}
+.item .st button{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;padding:0;line-height:1}
+.item b{color:var(--text);font-size:13px}
+.btn{background:linear-gradient(180deg,#2b6cff,#1c47b8);border:0;border-radius:10px;padding:9px 16px;font-weight:600;box-shadow:0 4px 18px #2b6cff44}
+.btn:hover{filter:brightness(1.15)}.btn.ghost{background:#ffffff0d;box-shadow:none;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(180deg,#ffcf6b,#e0952f);color:#201300}
+.choice{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff08}
+.choice:hover{border-color:var(--accent);background:#7fe3ff12}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 10px}
+.cell{aspect-ratio:1;border-radius:6px;background:#1a2540;display:grid;place-items:center;font-size:18px;position:relative}
+.cell.wall{background:repeating-linear-gradient(45deg,#2b2a35,#2b2a35 4px,#232230 4px,#232230 8px)}
+.cell.ledge{outline:1px dashed #ffcf6b88}
+.kid{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,hsl(calc(var(--hue) + 40) 100% 70%));box-shadow:0 0 12px hsl(calc(var(--hue) + 40) 100% 70%);animation:tw 1.6s ease-in-out infinite;vertical-align:middle}
+.arrows{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:center}
+.arrows button{height:40px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;font-size:18px}
+.arrows button:hover{border-color:var(--accent)}
+/* ---------- sidebar */
+#side{grid-row:2/4;grid-column:2;border-left:1px solid var(--line);background:#060a14;display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;border-bottom:1px solid var(--line)}
+#tabs button{flex:1;padding:12px 0;background:none;border:0;color:var(--dim);font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid transparent}
+#tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+#tabBody{flex:1;overflow:auto;padding:10px 12px}
+.stat{font-size:12px;color:var(--dim);margin:2px 0 10px}
+.word{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:10px;border:1px solid transparent;margin-bottom:4px;background:#ffffff05}
+.word:hover{border-color:var(--line)}
+.word .f{font-family:var(--mono);font-size:16px;cursor:pointer}.word .f:hover{color:var(--accent)}
+.word .m{font-size:12px;color:var(--dim)}.word.confirmed .m{color:var(--good)}.word.hunch .m,.word.guessed .m{color:var(--gold)}
+.word .tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);align-self:center;text-align:right}
+.word .gbtn{grid-column:2;font-size:11px;background:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--dim)}
+.word form{grid-column:1/3;display:flex;gap:6px}.word input{flex:1;background:#000;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:4px 8px}
+.word.fresh{animation:fresh 2s ease-out}@keyframes fresh{from{background:#7dffb230}}
+.rule{padding:10px 12px;border-radius:10px;background:#ffffff06;margin-bottom:8px;font-size:13px}
+.rule b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.rule.locked{color:#5a6684;font-style:italic}.rule.locked b{color:#5a6684}
+.jr{font-size:12.5px;padding:7px 2px;border-bottom:1px solid #ffffff08;color:#b8c4e0}
+.jr.learned{color:var(--good)}.jr.grammar{color:var(--gold)}.jr.mission,.jr.ending{color:var(--accent);font-weight:600}.jr.heard{color:var(--dim)}
+.jr em{font-style:normal;color:var(--dim);font-size:10px;margin-right:6px}
+/* ---------- bottom: transcript + input */
+#bottom{grid-column:1;min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--line);background:#050912;min-height:0}
+#log{flex:1;overflow:auto;padding:10px 18px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.ln{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.ln .who{flex:none;width:58px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+.ln.alien .who{color:hsl(var(--hue) 90% 70%)}
+.ln .toks{display:flex;flex-wrap:wrap;gap:2px 12px}.ln .tok .f{font-size:15px;text-shadow:none}.ln .tok .g{font-size:10.5px}
+.ln .en{color:var(--good);font-size:12px;opacity:.8;margin-left:6px;align-self:center}
+.ln.you .txt{font-family:var(--mono);color:#fff}.ln.you .fix{color:var(--gold);font-size:12px;margin-left:8px}
+.ln.you .fix b{font-family:var(--mono);font-weight:400}
+.ln.narrator{color:#9aa8c8;font-style:italic}.ln.system{justify-content:center;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:11px;padding:6px 0}
+#bank{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 18px 0;scrollbar-width:thin}
+.chip{flex:none;font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:14px;border:1px solid #7dffb244;background:#7dffb20d;white-space:nowrap}
+.chip small{font-family:"Segoe UI",sans-serif;color:var(--dim);margin-left:5px;font-size:10px}
+.chip.h{border-color:#ffcf6b44;background:#ffcf6b0a}
+.chip:hover{border-color:var(--accent)}
+#inputRow{display:flex;gap:8px;padding:8px 18px 12px;position:relative}
+#inp{flex:1;background:#000;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#fff;font:16px var(--mono);outline:none}
+#inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7fe3ff22}
+#ac{position:absolute;left:18px;bottom:56px;background:#0b1222;border:1px solid var(--line);border-radius:10px;min-width:220px;display:none;z-index:9;overflow:hidden}
+#ac div{padding:6px 12px;font-family:var(--mono);cursor:pointer}#ac div.on,#ac div:hover{background:#7fe3ff18}
+#ac small{color:var(--dim);font-family:"Segoe UI";margin-left:8px}
+/* ---------- toasts, intro, ending */
+#toasts{position:fixed;right:356px;top:68px;display:flex;flex-direction:column;gap:8px;z-index:20;pointer-events:none}
+.toast{background:#0b1426ee;border:1px solid var(--line);border-left:3px solid var(--good);padding:9px 14px;border-radius:10px;font-size:13px;max-width:360px;animation:tin .5s ease-out,tout .6s ease-in 5.4s forwards}
+.toast.grammar{border-left-color:var(--gold)}.toast.mission,.toast.ending{border-left-color:var(--accent)}
+@keyframes tin{from{opacity:0;transform:translateX(30px)}}@keyframes tout{to{opacity:0;transform:translateY(-10px)}}
+.cine{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000;text-align:center}
+.cine::before,.cine::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
+.cine::before{top:0}.cine::after{bottom:0}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.introInner{position:relative;z-index:3;max-width:640px;padding:20px}
+.introInner .l1{color:var(--dim);letter-spacing:.3em;font-size:12px;text-transform:uppercase;opacity:0;animation:fin 2s .4s forwards}
+.introInner h1{font-size:clamp(44px,8vw,92px);margin:14px 0 6px;letter-spacing:.18em;font-weight:200;opacity:0;animation:fin 2.4s 1.2s forwards;text-shadow:0 0 40px #5cf6}
+.introInner .tag{font-size:19px;color:#c9d6f5;opacity:0;animation:fin 2s 2.4s forwards}
+.introInner .tag2{color:var(--dim);margin-top:6px;opacity:0;animation:fin 2s 3.2s forwards}
+.introInner .go{margin-top:34px;display:flex;gap:10px;justify-content:center;opacity:0;animation:fin 1.5s 4s forwards}
+.introInner input{background:#0008;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#fff;width:170px;font:14px var(--mono)}
+#dossier{margin-top:26px;color:#a9b8da;font-size:14px;min-height:80px;text-align:left;font-family:var(--mono);white-space:pre-wrap}
+@keyframes fin{to{opacity:1}}
+#ending{display:none;background:radial-gradient(ellipse at 50% 30%,#14203d,#000 75%)}
+.card{position:relative;z-index:3;width:min(620px,92vw);padding:34px 38px;border-radius:22px;background:linear-gradient(160deg,#0d1730ee,#070b16ee);border:1px solid #7fe3ff33;box-shadow:0 0 80px #2b6cff33;text-align:left;animation:rise 1.2s ease-out}
+.card .k{font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase}
+.card h2{font-size:38px;margin:6px 0 10px;font-weight:300}
+.card .grade{position:absolute;right:34px;top:26px;font-size:84px;font-weight:200;color:var(--gold);text-shadow:0 0 30px #ffcf6b88}
+.card p{color:#c3cfec}.card .stats{display:flex;gap:26px;margin:18px 0;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.card .stats b{display:block;font-size:26px;color:#fff;font-weight:300;letter-spacing:0}
+.card .ans{font-family:var(--mono);color:var(--gold);font-size:18px}
+.card .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+body.still *,body.still *::before,body.still *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
+body.still #app{opacity:1}
+@media (max-width:1100px){#app{grid-template-columns:minmax(0,1fr) 280px}#toasts{right:296px}#mission{width:250px}#ov{width:290px}}
+</style>
+</head>
+<body>
+<!-- ================= INTRO ================= -->
+<div id="intro" class="cine">
+  <canvas id="introStars"></canvas>
+  <div class="introInner">
+    <div class="l1">Incoming · unidentified craft · valley sector 7</div>
+    <h1>FIRST CONTACT</h1>
+    <div class="tag">An alien is trying to talk to you. Learn its language.</div>
+    <div class="tag2">There is no translator. Every seed invents a language no human has ever heard.</div>
+    <div class="go">
+      <input id="seedIn" placeholder="seed (optional)" maxlength="40">
+      <button class="btn" id="begin">Make contact</button>
+    </div>
+    <div id="dossier"></div>
+  </div>
+</div>
+<!-- ================= ENDING ================= -->
+<div id="ending" class="cine"><div class="card" id="card"></div></div>
+
+<div id="app">
+  <header id="top">
+    <div class="logo">FIRST&nbsp;CONTACT</div>
+    <div id="who"></div>
+    <div id="pips"></div>
+    <div class="meter" id="mFl">Fluency <span></span><div class="bar"><div class="fill"></div></div></div>
+    <div class="meter" id="mTr">Trust <span></span><div class="bar"><div class="fill"></div></div></div>
+    <button id="sound" title="Alien voice on/off">♪ voice</button>
+  </header>
+
+  <main id="scene">
+    <svg id="sky"></svg>
+    <div class="aurora"></div>
+    <svg class="ridge" viewBox="0 0 1000 400" preserveAspectRatio="none">
+      <path d="M0 210 L80 150 L150 190 L240 110 L330 180 L420 130 L520 200 L610 120 L700 170 L790 100 L880 160 L1000 120 L1000 400 L0 400Z" fill="#0b1326"/>
+      <path d="M0 270 L120 230 L230 260 L340 220 L470 262 L600 228 L720 258 L860 220 L1000 250 L1000 400 L0 400Z" fill="#0a1020"/>
+      <path d="M0 330 Q250 300 500 320 T1000 312 L1000 400 L0 400Z" fill="#070c18"/>
+    </svg>
+    <div class="pool"></div>
+    <div id="flies"></div>
+    <div id="objects"></div>
+    <div id="alienWrap">
+      <svg id="alien" viewBox="0 0 240 400">
+        <defs>
+          <radialGradient id="skinGrad" cx="40%" cy="30%" r="80%"><stop offset="0" style="stop-color:hsl(var(--hue) 80% 72%)"/><stop offset=".55" style="stop-color:var(--skin)"/><stop offset="1" style="stop-color:var(--skin2)"/></radialGradient>
+          <radialGradient id="eyeGrad" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#03060c"/></radialGradient>
+        </defs>
+        <ellipse id="aura" cx="120" cy="200" rx="110" ry="190"/>
+        <ellipse cx="120" cy="392" rx="70" ry="8" fill="#000a"/>
+        <g id="body">
+          <path class="dark" d="M104 300 Q96 340 84 388 L96 390 Q108 345 118 305Z"/>
+          <path class="dark" d="M136 300 Q144 340 156 388 L144 390 Q132 345 122 305Z"/>
+          <g id="armL2"><path class="dark" d="M86 250 Q62 268 56 292 L62 295 Q70 272 90 258Z"/></g>
+          <g id="armR2"><path class="dark" d="M154 250 Q178 268 184 292 L178 295 Q170 272 150 258Z"/></g>
+          <path class="skin" d="M120 172 C160 172 172 250 160 296 C150 326 90 326 80 296 C68 250 80 172 120 172Z"/>
+          <path d="M96 210 Q120 222 144 210 M92 238 Q120 252 148 238 M94 266 Q120 278 146 266" stroke="hsla(var(--hue),100%,80%,.25)" stroke-width="2" fill="none"/>
+          <g id="armL"><path class="skin" d="M84 192 Q56 236 50 290 Q48 300 42 306 M50 290 Q52 302 50 312 M50 290 Q58 300 60 308" stroke="var(--skin)" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+          <g id="armR"><path class="skin" d="M156 192 Q184 236 190 290 Q192 300 198 306 M190 290 Q188 302 190 312 M190 290 Q182 300 180 308" stroke="var(--skin)" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+          <rect x="112" y="150" width="16" height="30" rx="7" class="dark"/>
+          <g id="head">
+            <g id="fronds">
+              <path d="M98 52 Q70 10 52 4" stroke="var(--skin)" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M110 44 Q100 4 92 -14" stroke="var(--skin)" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M130 44 Q140 4 148 -14" stroke="var(--skin)" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M142 52 Q170 10 188 4" stroke="var(--skin)" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <circle class="tip" cx="52" cy="4" r="6"/><circle class="tip" cx="92" cy="-14" r="6"/><circle class="tip" cx="148" cy="-14" r="6"/><circle class="tip" cx="188" cy="4" r="6"/>
+            </g>
+            <path class="skin" d="M120 38 C170 38 180 100 168 130 C156 160 136 168 120 168 C104 168 84 160 72 130 C60 100 70 38 120 38Z"/>
+            <g id="eyes">
+              <path d="M78 96 Q96 70 112 98 Q98 122 78 96Z" fill="url(#eyeGrad)"/>
+              <path d="M162 96 Q144 70 128 98 Q142 122 162 96Z" fill="url(#eyeGrad)"/>
+              <ellipse class="pupil" cx="96" cy="96" rx="7" ry="10" fill="hsl(var(--hue) 100% 70%)"/>
+              <ellipse class="pupil" cx="144" cy="96" rx="7" ry="10" fill="hsl(var(--hue) 100% 70%)"/>
+              <circle cx="99" cy="91" r="2.4" fill="#fff"/><circle cx="147" cy="91" r="2.4" fill="#fff"/>
+              <path class="lid skin" d="M76 80 L114 80 L114 106 L76 106Z"/>
+              <path class="lid skin" d="M126 80 L164 80 L164 106 L126 106Z"/>
+            </g>
+            <path id="brow" d="M80 78 Q96 70 110 80 M130 80 Q144 70 160 78" stroke="var(--skin2)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path id="mouth" d="M104 138 Q120 146 136 138" stroke="var(--skin2)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <ellipse id="mouthOpen" cx="120" cy="141" rx="9" ry="5" fill="#0a0612"/>
+            <circle cx="82" cy="124" r="4" fill="hsla(var(--hue),100%,80%,.35)"/><circle cx="158" cy="124" r="4" fill="hsla(var(--hue),100%,80%,.35)"/>
+          </g>
+          <rect id="flashO" x="0" y="-20" width="240" height="420"/>
+        </g>
+      </svg>
+    </div>
+    <div class="fog"></div>
+    <section id="mission"></section>
+    <div id="ov"></div>
+    <div id="subtitle"></div>
+  </main>
+
+  <aside id="side">
+    <nav id="tabs"><button data-t="words" class="on">Phrasebook</button><button data-t="grammar">Grammar</button><button data-t="journal">Journal</button></nav>
+    <div id="tabBody"></div>
+  </aside>
+
+  <section id="bottom">
+    <div id="log"></div>
+    <div id="bank"></div>
+    <div id="inputRow">
+      <div id="ac"></div>
+      <input id="inp" autocomplete="off" spellcheck="false" placeholder="Speak in its language… (click words to build, Tab to complete)">
+      <button class="btn" id="send">Say</button>
+      <button class="btn ghost" id="again" title="Ask it to repeat, slowly">↻ slower</button>
+    </div>
+  </section>
+</div>
+<div id="toasts"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS = {red:"#ff5468", blue:"#4fa8ff", green:"#4dffa0", gold:"#ffcc4d"};
+let GID = null, S = null, tab = "words", busy = false, lastAct = Date.now(), voiceOn = true, actx = null;
+let prevTok = {}, freshWords = new Set(), offerSel = {}, acIdx = 0, acList = [];
+
+/* ============================== API ============================== */
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function act(kind, body = {}) {
+  if (!GID || busy || (S && S.ending)) return;
+  busy = true; lastAct = Date.now();
+  try { handle(await api(`/api/game/${GID}/${kind}`, body)); }
+  catch (e) { console.error(e); toast("The signal crackled — try again.", "grammar"); }
+  finally { busy = false; }
+}
+function handle(res) {
+  GID = res.game_id || GID;
+  localStorage.setItem("fc_game", GID);
+  const firstTime = !S;
+  S = res.state;
+  render();
+  (res.discoveries || []).filter(d => d.kind !== "heard").forEach((d, i) => setTimeout(() => toast(d.text, d.kind), 400 + i * 500));
+  play(res.lines || []);
+  if (S.ending) setTimeout(showEnding, firstTime ? 0 : 5200);
+}
+
+/* ============================== SKY ============================== */
+function starfield(svg, n) {
+  let h = "";
+  for (let i = 0; i < n; i++) {
+    const x = Math.random() * 100, y = Math.random() * 62, r = Math.random() * 1.3 + .2, d = (Math.random() * 5).toFixed(1);
+    h += `<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity="${(.3 + Math.random() * .7).toFixed(2)}" class="${i % 4 ? "" : "twinkle"}" style="animation-delay:${d}s"/>`;
+  }
+  svg.innerHTML = h;
+}
+function introStars() {
+  const c = $("#introStars"), x = c.getContext("2d"); let w, h, stars = [];
+  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; stars = Array.from({length: 420}, () => ({x: Math.random() * w - w / 2, y: Math.random() * h - h / 2, z: Math.random() * w})); };
+  size(); addEventListener("resize", size);
+  (function frame() {
+    if ($("#intro").style.display === "none") return;
+    x.fillStyle = "#000"; x.fillRect(0, 0, w, h);
+    for (const s of stars) {
+      s.z -= 1.6; if (s.z < 1) s.z = w;
+      const k = 260 / s.z, px = s.x * k + w / 2, py = s.y * k + h / 2, r = Math.max(.2, 1.8 - s.z / w * 1.8);
+      x.fillStyle = `rgba(190,220,255,${1 - s.z / w})`; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+
+/* ============================== ICONS ============================== */
+function icon(kind, color, n = 1, small = false) {
+  const c = COLORS[color] || null, many = (f, k) => Array.from({length: Math.min(n, 5)}, (_, i) => f(i, k)).join("");
+  const vb = {ship: "0 0 220 130", tree: "0 0 120 190", light: "0 0 60 140", star: "0 0 60 60"}[kind] || "0 0 100 70";
+  const w = small ? "" : {ship: 230, tree: 120, light: 50, star: 46, fire: 90, water: 150}[kind] || 100;
+  let b = "";
+  switch (kind) {
+    case "ship": b = `<g transform="rotate(-9 110 70)"><ellipse cx="110" cy="78" rx="100" ry="26" fill="#2a3550"/><path d="M40 74 Q110 6 180 74Z" fill="#3a4a6e"/><path d="M70 60 Q110 26 150 60" stroke="#9df" stroke-width="3" fill="none" opacity=".6"/><path d="M120 50 L132 70 L124 74 L138 96" stroke="#ff8a5c" stroke-width="2.5" fill="none"/><circle cx="60" cy="82" r="4" fill="#ff5468" class="blinkl"/><circle cx="160" cy="82" r="4" fill="#7fe3ff"/></g><circle cx="150" cy="40" r="9" fill="#8899aa" class="smoke"/><circle cx="140" cy="44" r="7" fill="#8899aa" class="smoke" style="animation-delay:2s"/>`; break;
+    case "star": b = `<g class="twinkle" style="transform-origin:30px 30px"><circle cx="30" cy="30" r="14" fill="#fff8" filter="blur(4px)"/><path d="M30 2 L34 26 L58 30 L34 34 L30 58 L26 34 L2 30 L26 26Z" fill="#fff"/></g>`; break;
+    case "fire": b = `<rect x="22" y="58" width="56" height="8" rx="4" fill="#4a2c1a" transform="rotate(8 50 62)"/><rect x="22" y="58" width="56" height="8" rx="4" fill="#5a341e" transform="rotate(-8 50 62)"/><g class="flick"><path d="M50 4 C66 24 74 38 66 54 C60 66 40 66 34 54 C26 38 36 26 50 4Z" fill="#ff7a2e"/><path d="M50 22 C60 34 62 44 57 54 C53 60 47 60 43 54 C38 44 42 34 50 22Z" fill="#ffd66b"/></g>`; break;
+    case "water": b = `<ellipse cx="50" cy="40" rx="48" ry="18" fill="#0d3a66"/><ellipse cx="50" cy="38" rx="40" ry="12" fill="#1f6fb2" opacity=".8"/><path d="M24 36 Q34 32 44 36 M58 42 Q68 38 78 42" stroke="#9df" stroke-width="2" fill="none" class="twinkle"/>`; break;
+    case "stone": b = many((i) => `<ellipse cx="${18 + i * 17}" cy="${52 - (i % 2) * 8}" rx="13" ry="10" fill="${c}" opacity=".95"/><ellipse cx="${14 + i * 17}" cy="${48 - (i % 2) * 8}" rx="4" ry="2.5" fill="#fff6"/>`); break;
+    case "crystal": b = many((i) => `<g transform="translate(${30 + i * 26} 0)"><path d="M0 10 L12 30 L8 64 L-8 64 L-12 30Z" fill="${c}" opacity=".85"/><path d="M0 10 L4 30 L0 64" stroke="#fff8" fill="none"/></g>`) + `<ellipse cx="45" cy="64" rx="30" ry="6" fill="${c}" opacity=".25" filter="blur(3px)"/>`; break;
+    case "fruit": b = many((i) => `<circle cx="${16 + i * 17}" cy="${50 - (i % 2) * 10}" r="10" fill="${c}"/><path d="M${16 + i * 17} ${40 - (i % 2) * 10} q4 -8 9 -6" stroke="#6fdc8c" stroke-width="2" fill="none"/>`); break;
+    case "flower": b = many((i) => { const x = 22 + i * 26; return `<path d="M${x} 68 Q${x - 4} 44 ${x} 30" stroke="#3fa070" stroke-width="2.5" fill="none"/>` + [0, 72, 144, 216, 288].map(a => `<ellipse cx="${x}" cy="22" rx="5" ry="9" fill="${c}" transform="rotate(${a} ${x} 30)"/>`).join("") + `<circle cx="${x}" cy="30" r="3.5" fill="#fff"/>`; }); break;
+    case "tree": b = `<path d="M54 190 Q50 120 58 80 L66 80 Q72 120 68 190Z" fill="#1d2a3a"/><circle cx="60" cy="62" r="44" fill="#1c4a5a"/><circle cx="40" cy="70" r="26" fill="#226070"/><circle cx="82" cy="54" r="24" fill="#22667a"/><circle cx="50" cy="46" r="5" fill="#9ff" class="twinkle"/><circle cx="78" cy="74" r="4" fill="#9ff" class="twinkle" style="animation-delay:1s"/>`; break;
+    case "rope": b = `<g fill="none" stroke="${c}" stroke-width="5"><ellipse cx="50" cy="44" rx="34" ry="14"/><ellipse cx="50" cy="40" rx="26" ry="10"/><ellipse cx="50" cy="36" rx="17" ry="7"/></g><path d="M84 44 Q96 54 90 66" stroke="${c}" stroke-width="5" fill="none"/>`; break;
+    case "light": b = `<rect x="28" y="40" width="4" height="100" fill="#2a3550"/><circle cx="30" cy="30" r="22" fill="#fff3b0" opacity=".25" filter="blur(6px)" class="twinkle"/><path d="M18 20 L42 20 L38 44 L22 44Z" fill="#ffe9a0"/><rect x="16" y="14" width="28" height="6" rx="2" fill="#2a3550"/>`; break;
+  }
+  return `<svg viewBox="${vb}" ${w ? `width="${w}"` : ""}>${b}</svg>`;
+}
+function renderObjects() {
+  const fire = S.scene.find(o => o.id === "fire");
+  $("#objects").innerHTML = (fire ? `<div class="firelight" style="left:${fire.x}%;top:${fire.y}%"></div>` : "") + S.scene.map(o => `<div class="obj" id="o-${o.id}" style="left:${o.x}%;top:${o.y}%" title="Point at it">${icon(o.icon, o.color, o.count)}</div>`).join("");
+  S.scene.forEach(o => $(`#o-${o.id}`).onclick = () => act("point", {obj: o.id}));
+}
+
+/* ============================== ALIEN ============================== */
+const MOUTH = {delighted: "M102 136 Q120 154 138 136", warm: "M104 137 Q120 149 136 137", calm: "M106 140 Q120 145 134 140",
+  curious: "M110 140 Q120 146 130 140", wary: "M106 142 Q120 140 134 142", frustrated: "M104 144 Q120 136 136 144", afraid: "M108 146 Q120 132 132 146"};
+function setBody(em, mood) {
+  const r = document.documentElement.style, base = S.alien.hue;
+  const hue = base + (45 + (base > 225 ? 360 : 0) - base) * (em.trust / 100) * .55;
+  r.setProperty("--hue", Math.round(hue));
+  r.setProperty("--pupil", (0.75 + em.fear / 100 * .9).toFixed(2));
+  r.setProperty("--crouch", Math.round(em.fear / 100 * 26) + "px");
+  r.setProperty("--frond", Math.round((em.curiosity - 50) / 50 * -14) + "deg");
+  r.setProperty("--glow", (.15 + em.joy / 100 * .8).toFixed(2));
+  r.setProperty("--sat", (em.patience < 30 ? .45 + em.patience / 60 : 1).toFixed(2));
+  $("#alienWrap").className = "mood-" + mood;
+  $("#mouth").setAttribute("d", MOUTH[mood] || MOUTH.calm);
+  $("#scene").classList.toggle("night", S.mission.index === 4);
+}
+function gesture(g, pointAt) {
+  const w = $("#alienWrap");
+  let cls = "g-" + g;
+  if (g === "point" && pointAt) { const o = S.scene.find(o => o.id === pointAt); cls = o && o.x < 40 ? "g-point-l" : "g-point-r"; }
+  w.classList.add(cls);
+  setTimeout(() => w.classList.remove(cls), 1900);
+}
+function flashSkin(color) {
+  if (!COLORS[color]) return;
+  document.documentElement.style.setProperty("--flash", COLORS[color]);
+  const w = $("#alienWrap"); w.classList.remove("flash"); void w.offsetWidth; w.classList.add("flash");
+}
+
+/* ============================== VOICE ============================== */
+const VOWEL_ST = {a: 0, e: 3, i: 7, o: -2, u: -5, y: 5};
+function speak(text, em, voice, slow) {
+  if (!voiceOn) return 0;
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const syl = text.replace(/·/g, " ").match(/[^aeiouy\s]*[aeiouy]+[^aeiouy\s]*(?=[^aeiouy\s]*[aeiouy]|\s|$)/g) || [text];
+  const base = 190 * voice * (1 + em.fear / 260) * (em.patience < 30 ? .85 : 1), dur = slow ? .24 : .12;
+  let t = actx.currentTime + .05;
+  syl.forEach((s, i) => {
+    const v = (s.match(/[aeiouy]/) || ["a"])[0], st = VOWEL_ST[v] + (i === syl.length - 1 && text.length > 0 ? (em.joy > 50 ? 4 : -2) : 0);
+    const o = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+    o.type = em.patience < 30 ? "sawtooth" : "triangle"; o2.type = "sine";
+    const hz = base * Math.pow(2, st / 12);
+    o.frequency.setValueAtTime(hz, t); o.frequency.linearRampToValueAtTime(hz * (em.joy > 50 ? 1.08 : .97), t + dur);
+    o2.frequency.setValueAtTime(hz * 2.01, t);
+    if (em.fear > 55) { const lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = 11; lg.gain.value = hz * .04; lfo.connect(lg).connect(o.frequency); lfo.start(t); lfo.stop(t + dur); }
+    f.type = "bandpass"; f.frequency.value = 900 + st * 60; f.Q.value = 1.2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(f); o2.connect(f); f.connect(g).connect(actx.destination);
+    o.start(t); o2.start(t); o.stop(t + dur + .02); o2.stop(t + dur + .02);
+    t += dur + (/\s/.test(text[text.indexOf(s) + s.length] || "") ? .07 : .015);
+  });
+  return (t - actx.currentTime) * 1000;
+}
+
+/* ============================== PLAYBACK ============================== */
+let queue = Promise.resolve();
+function play(lines) {
+  for (const l of lines) queue = queue.then(() => showLine(l));
+}
+function tokHTML(t, i, cls = "") {
+  return `<span class="tok ${t.status} ${cls}" style="animation-delay:${i * .12}s"><span class="f">${esc(t.form)}</span><span class="g">${esc(t.gloss || "")}</span></span>`;
+}
+function showLine(l) {
+  return new Promise(res => {
+    const sub = $("#subtitle");
+    if (l.speaker === "alien") {
+      sub.innerHTML = `<div class="say">${l.tokens.map((t, i) => tokHTML(t, i, "new")).join("")}</div>${l.narration ? `<div class="narr">${esc(l.narration)}</div>` : ""}`;
+      setBody(S.alien.emotions, l.mood);
+      gesture(l.gesture, l.point_at);
+      flashSkin(l.skin);
+      if (l.point_at) { const el = $(`#o-${l.point_at}`); if (el) { el.classList.add("pointed"); setTimeout(() => el.classList.remove("pointed"), 2600); } }
+      $("#alienWrap").classList.add("talking");
+      const ms = speak(l.slow ? l.slow_text : l.text, S.alien.emotions, S.alien.voice, l.slow) || l.tokens.length * 260;
+      setTimeout(() => $("#alienWrap").classList.remove("talking"), ms);
+      setTimeout(res, Math.max(900, ms + 500) + (l.narration ? 500 : 0));
+    } else if (l.speaker === "narrator") {
+      sub.innerHTML = `<div class="narr" style="font-size:16px">${esc(l.text)}</div>`;
+      setTimeout(res, 1600 + l.text.length * 18);
+    } else if (l.speaker === "system") {
+      sub.innerHTML = `<div class="say" style="flex-direction:column;gap:2px"><div style="letter-spacing:.3em;color:var(--accent);font-size:12px">${esc(l.text.split(" — ")[0])}</div><div style="font-size:30px;font-weight:300">${esc(l.text.split(" — ")[1] || "")}</div></div><div class="narr">${esc(l.sub || "")}</div>`;
+      setTimeout(res, 2800);
+    } else res();
+  }).then(() => setBody(S.alien.emotions, S.alien.emotions.mood));
+}
+
+/* ============================== RENDER ============================== */
+function render() {
+  const a = S.alien, sc = S.scores;
+  $("#who").innerHTML = `<b>${esc(a.name)}</b>, ${esc(a.title)} · speaks <b>${esc(S.language.name)}</b> · seed ${esc(S.seed)}`;
+  $("#pips").innerHTML = S.missions.map((m, i) => `<span class="pip ${m.done ? "done" : i === S.mission.index ? "now" : ""}">${i + 1} ${esc(m.title)}</span>`).join("");
+  $("#mFl span").textContent = `${sc.fluency} · ${sc.grade}`; $("#mFl .fill").style.width = sc.fluency + "%";
+  $("#mTr span").textContent = sc.trust; $("#mTr .fill").style.width = sc.trust + "%";
+  if (!$("#objects").children.length) renderObjects();
+  renderMission(); renderTab(); renderLog(); renderBank(); renderOverlay();
+}
+function renderMission() {
+  const m = S.mission;
+  $("#mission").innerHTML = `<div class="k">Mission ${m.index + 1} of 5</div><h2>${esc(m.title)}</h2><p>${esc(m.subtitle)}</p>` +
+    m.goals.map(g => `<div class="goal ${g.done ? "ok" : ""}"><i></i><span>${esc(g.text)}${g.progress ? `<small>${g.progress[0]}/${g.progress[1]}</small>` : ""}</span></div>`).join("") +
+    `<div class="goal" style="margin-top:10px;color:var(--dim);font-size:12px">Words known: ${S.scores.words} · heard: ${S.scores.heard}</div>`;
+  $$(".obj").forEach(e => e.classList.remove("quiz"));
+  if (m.ui.mode === "quiz" && m.ui.target) $(`#o-${m.ui.target}`)?.classList.add("quiz");
+}
+function renderTab() {
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  const pb = S.phrasebook, body = $("#tabBody");
+  if (tab === "words") {
+    body.innerHTML = `<div class="stat">${pb.confirmed} known · ${pb.heard} heard · click a word to use it</div>` + (pb.words.length ? "" : `<div class="stat">Nothing yet. Point at things in the scene and listen.</div>`) +
+      pb.words.slice().reverse().map(w => `<div class="word ${w.status} ${freshWords.has(w.form) ? "fresh" : ""}" data-f="${esc(w.form)}">
+        <span class="f">${esc(w.form)}${w.plural ? ` <small style="color:var(--dim);font-size:11px">· ${esc(w.plural)}</small>` : ""}</span>
+        <span class="tag">${w.status === "confirmed" ? esc(w.cat === "act" ? "action" : w.cat === "qual" ? "quality" : w.cat === "part" ? "particle" : w.cat === "intj" ? "word" : w.cat === "pron" ? "pronoun" : w.cat === "dir" ? "direction" : w.cat === "num" ? "number" : "thing") : w.status}</span>
+        <span class="m">${w.gloss ? esc(w.gloss) : "???"}</span>${w.status !== "confirmed" ? `<button class="gbtn">guess</button>` : ""}</div>`).join("");
+    $$(".word .f").forEach(e => e.onclick = () => addWord(e.parentElement.dataset.f));
+    $$(".word .gbtn").forEach(b => b.onclick = () => openGuess(b.parentElement));
+    freshWords.clear();
+  } else if (tab === "grammar") {
+    body.innerHTML = `<div class="stat">Rules reveal themselves as you notice patterns.</div>` + pb.grammar.map(r => r.found ? `<div class="rule"><b>${esc(r.title)}</b>${esc(r.text)}</div>` : `<div class="rule locked"><b>${esc(r.title)}</b>Not yet understood…</div>`).join("");
+  } else {
+    body.innerHTML = S.journal.slice().reverse().map(j => `<div class="jr ${j.kind}"><em>t${j.turn}</em>${esc(j.text)}</div>`).join("");
+  }
+}
+function openGuess(el) {
+  if (el.querySelector("form")) return;
+  const f = document.createElement("form");
+  f.innerHTML = `<input placeholder="I think it means…" maxlength="30"><button class="gbtn" style="grid-column:auto">act it out</button>`;
+  el.appendChild(f); f.querySelector("input").focus();
+  f.onsubmit = e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); if (v) act("guess", {form: el.dataset.f, meaning: v}); };
+}
+function renderLog() {
+  const log = $("#log");
+  log.innerHTML = S.log.map(l => {
+    if (l.speaker === "alien") return `<div class="ln alien"><span class="who">${esc(S.alien.name)}</span><span class="toks">${l.tokens.map((t, i) => {
+      const k = l.turn + ":" + i + ":" + t.form, was = prevTok[k]; prevTok[k] = t.status;
+      return tokHTML(t, 0, was && was !== t.status && t.status === "confirmed" ? "reveal" : "");
+    }).join("")}${l.english ? `<span class="en">“${esc(l.english)}”</span>` : ""}</span></div>`;
+    if (l.speaker === "you") return `<div class="ln you"><span class="who">You</span><span class="txt">${esc(l.text)}</span>${l.corrected ? `<span class="fix">it corrects you → <b>${esc(l.corrected)}</b></span>` : l.canonical ? `<span class="fix" style="color:var(--good)">✓</span>` : ""}</div>`;
+    if (l.speaker === "narrator") return `<div class="ln narrator"><span class="who"></span><span>${esc(l.text)}</span></div>`;
+    return `<div class="ln system">— ${esc(l.text)} —</div>`;
+  }).join("");
+  log.scrollTop = log.scrollHeight;
+}
+function known() { return S.phrasebook.words.filter(w => w.status !== "heard" || true); }
+function renderBank() {
+  const ws = S.phrasebook.words.filter(w => w.status === "confirmed" || w.status === "hunch");
+  $("#bank").innerHTML = ws.map(w => `<span class="chip ${w.status === "hunch" ? "h" : ""}" data-f="${esc(w.form)}">${esc(w.form)}<small>${esc(w.gloss)}</small></span>`).join("") +
+    ws.filter(w => w.plural).map(w => `<span class="chip" data-f="${esc(w.plural)}">${esc(w.plural)}<small>${esc(w.gloss)}+</small></span>`).join("");
+  $$("#bank .chip").forEach(c => c.onclick = () => addWord(c.dataset.f));
+}
+function addWord(f) {
+  const i = $("#inp"); i.value = (i.value.trim() + " " + f).trim() + " "; i.focus(); hideAC();
+}
+function renderOverlay() {
+  const ui = S.mission.ui, ov = $("#ov");
+  if (ui.mode === "trade") {
+    ov.innerHTML = `<div class="panel"><h3>Your satchel</h3><div class="items">${ui.inventory.map(it => `<div class="item ${offerSel[it.key] ? "sel" : ""}">${icon(it.icon, it.color, 1, true)}<div>×${it.count}</div>
+      <div class="st"><button data-k="${it.key}" data-d="-1">−</button><b>${offerSel[it.key] || 0}</b><button data-k="${it.key}" data-d="1">+</button></div></div>`).join("")}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button class="btn gold" id="offer">Offer</button><span style="font-size:12px;color:var(--dim)">Give exactly what it asks for.</span></div></div>`;
+    $$("#ov .st button").forEach(b => b.onclick = () => {
+      const it = ui.inventory.find(x => x.key === b.dataset.k);
+      offerSel[b.dataset.k] = Math.max(0, Math.min(it.count, (offerSel[b.dataset.k] || 0) + +b.dataset.d)); renderOverlay();
+    });
+    $("#offer").onclick = () => { const items = Object.entries(offerSel).filter(([, c]) => c > 0).map(([key, count]) => ({key, count})); offerSel = {}; act("offer", {items}); };
+  } else if (ui.mode === "ask") {
+    ov.innerHTML = `<div class="panel"><h3>Its treasures</h3><div class="items" style="grid-template-columns:repeat(3,1fr)">${ui.goods.map(g => `<div class="item">${icon(g.icon, g.color, 1, true)}</div>`).join("")}</div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0">It is asking what you want. Ask for one — <b style="color:var(--text)">in its language</b>.</p></div>`;
+  } else if (ui.mode === "choice") {
+    ov.innerHTML = `<div class="panel" style="border-color:#ff6b8166"><h3 style="color:var(--bad)">${esc(ui.prompt)}</h3>${ui.choices.map((c, i) => `<button class="choice" data-i="${i}">${esc(c)}</button>`).join("")}</div>`;
+    $$("#ov .choice").forEach(b => b.onclick = () => act("choose", {index: +b.dataset.i}));
+  } else if (ui.mode === "map") {
+    const cells = ui.grid.flatMap((row, y) => [...row].map((c, x) => {
+      const at = p => p && p[0] === y && p[1] === x;
+      const m = at(ui.child) ? `<span class="kid"></span>` : at(ui.alien) && ui.phase === "guide" ? `<span style="color:hsl(var(--hue) 90% 70%)">◆</span>` : at(ui.you) && ui.phase === "follow" ? "◉" : at(ui.ledge) ? "·" : "";
+      return `<div class="cell ${c === "#" ? "wall" : ""} ${at(ui.ledge) ? "ledge" : ""}">${m}</div>`;
+    })).join("");
+    ov.innerHTML = `<div class="panel"><h3>The canyon</h3><div class="grid">${cells}</div>` + (ui.phase === "follow"
+      ? `<p style="font-size:12.5px;color:var(--dim);margin:0 0 8px">◉ is you. It is calling directions from the ridge — move where it says.</p><div class="arrows"><span></span><button data-d="up">↑</button><span></span><button data-d="left">←</button><button data-d="down">↓</button><button data-d="right">→</button></div>`
+      : `<p style="font-size:12.5px;color:var(--dim);margin:0">You can see the child <span class="kid"></span>. It (◆) cannot. Tell it which way to go — one step at a time, <b style="color:var(--text)">in its language</b>.</p>`) + `</div>`;
+    $$("#ov .arrows button").forEach(b => b.onclick = () => act("move", {dir: b.dataset.d}));
+  } else if (ui.mode === "question") {
+    ov.innerHTML = `<div class="panel"><h3>The question</h3><p style="font-size:13px;color:var(--dim);margin:0">Answer it with a whole sentence, in its words. Yes or no — but mean it.</p></div>`;
+  } else ov.innerHTML = "";
+}
+
+/* ============================== INPUT ============================== */
+function forms() {
+  const out = [];
+  S.phrasebook.words.forEach(w => { out.push(w); if (w.plural) out.push({form: w.plural, gloss: (w.gloss || "") + "+", status: w.status}); });
+  return out;
+}
+function updateAC() {
+  const v = $("#inp").value, last = v.split(/\s+/).pop().toLowerCase();
+  if (!last) return hideAC();
+  acList = forms().filter(w => w.form.startsWith(last) && w.form !== last).slice(0, 6);
+  if (!acList.length) return hideAC();
+  acIdx = 0; drawAC();
+}
+function drawAC() {
+  const ac = $("#ac"); ac.style.display = "block";
+  ac.innerHTML = acList.map((w, i) => `<div class="${i === acIdx ? "on" : ""}" data-i="${i}">${esc(w.form)}<small>${esc(w.gloss || "???")}</small></div>`).join("");
+  $$("#ac div").forEach(d => d.onmousedown = e => { e.preventDefault(); complete(acList[+d.dataset.i]); });
+}
+function hideAC() { $("#ac").style.display = "none"; acList = []; }
+function complete(w) { const i = $("#inp"); i.value = i.value.replace(/\S*$/, w.form + " "); hideAC(); i.focus(); }
+function send() {
+  const v = $("#inp").value.trim(); if (!v) return;
+  $("#inp").value = ""; hideAC(); act("say", {text: v});
+}
+$("#inp").addEventListener("input", updateAC);
+$("#inp").addEventListener("keydown", e => {
+  if (acList.length && (e.key === "Tab" || (e.key === "Enter" && acList.length && $("#ac").style.display === "block" && e.shiftKey))) { e.preventDefault(); complete(acList[acIdx]); return; }
+  if (acList.length && e.key === "ArrowDown") { e.preventDefault(); acIdx = (acIdx + 1) % acList.length; drawAC(); return; }
+  if (acList.length && e.key === "ArrowUp") { e.preventDefault(); acIdx = (acIdx + acList.length - 1) % acList.length; drawAC(); return; }
+  if (e.key === "Escape") hideAC();
+  if (e.key === "Enter") { e.preventDefault(); send(); }
+});
+$("#send").onclick = send;
+$("#again").onclick = () => act("repeat");
+$("#sound").onclick = () => { voiceOn = !voiceOn; $("#sound").style.opacity = voiceOn ? 1 : .4; };
+$$("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; renderTab(); });
+addEventListener("keydown", e => {
+  if (document.activeElement === $("#inp") || !S || S.mission.ui.mode !== "map" || S.mission.ui.phase !== "follow") return;
+  const d = {ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right"}[e.key];
+  if (d) { e.preventDefault(); act("move", {dir: d}); }
+});
+setInterval(() => { // the alien takes the initiative when you go quiet
+  if (S && !S.ending && !busy && document.visibilityState === "visible" && Date.now() - lastAct > 16000) act("idle");
+}, 2000);
+
+/* ============================== TOASTS & ENDING ============================== */
+function toast(text, kind) {
+  const t = document.createElement("div"); t.className = "toast " + kind; t.textContent = text;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 6200);
+  if (kind === "learned") { const m = text.match(/'([^']+)'\s*—/); if (m) freshWords.add(m[1]); }
+}
+function showEnding() {
+  const e = S.ending, el = $("#ending"); el.style.display = "grid";
+  $("#card").innerHTML = `<div class="k">First contact · ${esc(e.language)} · seed ${esc(e.seed)}</div><div class="grade">${e.grade}</div>
+    <h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>
+    <div class="stats"><div><b>${e.fluency}</b>fluency</div><div><b>${e.trust}</b>trust</div><div><b>${e.words}</b>words learned</div><div><b>${e.turns}</b>exchanges</div></div>
+    ${e.answer ? `<div style="font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em">Your answer to its question</div><div class="ans">“${esc(e.answer)}”</div>` : ""}
+    <div class="row"><button class="btn gold" id="dl">Download result card</button><button class="btn ghost" id="cp">Copy result</button><button class="btn" id="again2">Meet a new alien</button><button class="btn ghost" id="stay">Keep exploring</button></div>`;
+  $("#dl").onclick = downloadCard;
+  $("#cp").onclick = () => { navigator.clipboard?.writeText(shareText()); $("#cp").textContent = "Copied ✓"; };
+  $("#again2").onclick = () => { localStorage.removeItem("fc_game"); location.href = "/"; };
+  $("#stay").onclick = () => { el.style.display = "none"; };
+}
+function shareText() {
+  const e = S.ending;
+  return `👽 FIRST CONTACT — I learned ${e.language}, the language of ${e.alien}.\nEnding: ${e.title} · Grade ${e.grade} · Fluency ${e.fluency} · Trust ${e.trust} · ${e.words} words.\n${e.answer ? `My answer: "${e.answer}"\n` : ""}Seed ${e.seed} — same seed, same language. Can you do better?`;
+}
+function downloadCard() {
+  const e = S.ending, c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
+  const g = x.createRadialGradient(840, 200, 40, 600, 315, 800); g.addColorStop(0, "#1b2b52"); g.addColorStop(1, "#03050b");
+  x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
+  for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(255,255,255,${Math.random() * .8})`; x.fillRect(Math.random() * 1200, Math.random() * 630, Math.random() * 2, Math.random() * 2); }
+  x.fillStyle = `hsl(${S.alien.hue},90%,65%)`; x.globalAlpha = .18; x.beginPath(); x.ellipse(960, 330, 170, 230, 0, 0, 7); x.fill(); x.globalAlpha = 1;
+  x.fillStyle = "#03060c"; [[905, 300], [1015, 300]].forEach(([ex, ey]) => { x.beginPath(); x.ellipse(ex, ey, 40, 26, ex < 960 ? .5 : -.5, 0, 7); x.fill(); });
+  x.fillStyle = `hsl(${S.alien.hue},100%,70%)`; [[905, 300], [1015, 300]].forEach(([ex, ey]) => { x.beginPath(); x.ellipse(ex, ey, 9, 14, 0, 0, 7); x.fill(); });
+  x.fillStyle = "#7fe3ff"; x.font = "600 22px Segoe UI, sans-serif"; x.fillText("F I R S T   C O N T A C T", 70, 90);
+  x.fillStyle = "#fff"; x.font = "300 64px Segoe UI, sans-serif"; x.fillText(e.title, 70, 190);
+  x.fillStyle = "#b9c6e6"; x.font = "26px Segoe UI, sans-serif"; x.fillText(`I learned ${e.language}, the language of ${e.alien}.`, 70, 245);
+  [["FLUENCY", e.fluency], ["TRUST", e.trust], ["WORDS", e.words]].forEach(([k, v], i) => {
+    x.fillStyle = "#8796b8"; x.font = "16px Segoe UI"; x.fillText(k, 70 + i * 190, 330); x.fillStyle = "#fff"; x.font = "300 58px Segoe UI"; x.fillText(v, 70 + i * 190, 390);
+  });
+  x.fillStyle = "#ffcf6b"; x.font = "200 150px Segoe UI"; x.fillText(e.grade, 640, 395);
+  if (e.answer) { x.fillStyle = "#ffcf6b"; x.font = "28px Consolas, monospace"; x.fillText(`“${e.answer}”`, 70, 480); }
+  x.fillStyle = "#8796b8"; x.font = "18px Segoe UI"; x.fillText(`seed ${e.seed} · every seed is a new language · no walkthrough can save you`, 70, 570);
+  const a = document.createElement("a"); a.download = `first-contact-${e.seed}.png`; a.href = c.toDataURL("image/png"); a.click();
+}
+
+/* ============================== BOOT ============================== */
+function typeDossier(text, done) {
+  const d = $("#dossier"); let i = 0; d.textContent = "";
+  const iv = setInterval(() => { d.textContent = text.slice(0, i += 3); if (i >= text.length) { clearInterval(iv); setTimeout(done, 1400); } }, 16);
+  $("#intro").onclick = () => { clearInterval(iv); d.textContent = text; done(); $("#intro").onclick = null; };
+}
+function enter(res) {
+  GID = res.game_id;
+  api(`/api/game/${GID}/lore`).then(l => {
+    typeDossier(l.text, () => {
+      $("#intro").style.display = "none"; $("#app").classList.add("on");
+      handle(res);
+    });
+  });
+}
+async function boot() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("still")) document.body.classList.add("still");
+  starfield($("#sky"), 220); introStars();
+  $("#flies").innerHTML = Array.from({length: 26}, () => `<span class="fly" style="left:${Math.random() * 100}%;top:${45 + Math.random() * 50}%;animation-delay:-${(Math.random() * 9).toFixed(1)}s;animation-duration:${7 + Math.random() * 8}s"></span>`).join("");
+  const saved = q.get("game") || localStorage.getItem("fc_game");
+  if (q.get("game") || q.get("resume")) {
+    try { const st = await api(`/api/game/${saved}`); $("#intro").style.display = "none"; $("#app").classList.add("on"); handle({game_id: saved, lines: st.state.log.filter(l => l.speaker === "alien").slice(-1), state: st.state}); return; } catch {}
+  }
+  if (q.get("seed")) $("#seedIn").value = q.get("seed");
+  $("#begin").onclick = async () => {
+    $("#begin").disabled = true; $("#begin").textContent = "Listening…";
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+    enter(await api("/api/new", {seed: $("#seedIn").value.trim() || null}));
+  };
+  if (q.get("autostart")) $("#begin").click();
+}
+boot();
+</script>
+</body>
+</html>
