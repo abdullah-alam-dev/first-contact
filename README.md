@@ -9,7 +9,8 @@
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-72%20passing-2ea44f?logo=pytest&logoColor=white)](#-verify-it-yourself)
+[![CI and deploy](https://github.com/abdullah-alam-dev/first-contact/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/first-contact/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-88%20passing-2ea44f?logo=pytest&logoColor=white)](#-verify-it-yourself)
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-8A2BE2)](#-quickstart)
 [![Vanilla JS](https://img.shields.io/badge/frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)](static/index.html)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -24,7 +25,9 @@
 
 <br>
 
-<img src="docs/intro.png" alt="First Contact title screen" width="90%">
+<img src="docs/first-contact.gif" alt="Real gameplay, seed 42: first words, a guess landing, the trade, the warning, the ending card" width="90%">
+
+<sub>Real gameplay, recorded from a seed-42 game with <code>tools/record_gif.py</code>: first words, a guess landing, the trade, the warning, the ending.</sub>
 
 </div>
 
@@ -47,7 +50,7 @@ Five missions depend on real communication: a trade, a warning shouted as the gr
 <tr>
 <td align="center">🎯<br><b>Five missions</b><br><sub>Trade, survive a warning, guide a rescue, answer the question that matters.</sub></td>
 <td align="center">🔌<br><b>Runs with no API key</b><br><sub>Fully deterministic and offline. Gemini is optional, for flavour text only.</sub></td>
-<td align="center">🧪<br><b>Tested end to end</b><br><sub>72 tests, plus an auto-player that finishes every mission over the real HTTP API.</sub></td>
+<td align="center">🧪<br><b>Tested end to end</b><br><sub>88 tests, plus an auto-player that finishes every mission in real Chrome: desktop, phone and keyboard-only.</sub></td>
 </tr>
 </table>
 
@@ -92,7 +95,9 @@ The live site is a static GitHub Pages build. The real Python engine runs inside
 
 - `contact/api.py` holds every game route, with no web framework. The FastAPI server (`app.py`) and the browser router (`web.py`) both use it.
 - In the browser, the page calls `web.handle(method, path, body)` instead of `fetch`, and saves go to `localStorage`.
-- The first visit downloads Pyodide (over 10 MB) before the *Begin* button lights up. After that the browser caches it.
+- The first visit downloads Pyodide (over 10 MB) before *Make contact* lights up, with progress shown in stages (downloading the engine, starting Python, loading the language, ready). After that the browser caches it.
+- If the CDN is unreachable, the page says so and offers **Retry** instead of hanging. If the download only stalls (no error), it says "taking longer than usual" after 45 s and offers Retry, and gives up with an error after 4 minutes.
+- **Deployment is automatic.** On every push to `master`, [GitHub Actions](.github/workflows/ci.yml) runs the test suite, builds the site with `tools/build_static.py`, and publishes it to the `gh-pages` branch, which Pages serves. The page's `PY_VER` (a hash of the shipped Python files) changes with each build.
 
 Build and preview the static site yourself:
 
@@ -107,6 +112,28 @@ Verify any deployment by playing a full game in Chrome (fails on any console, pa
 pip install playwright
 python -m tools.live_playthrough https://abdullah-alam-dev.github.io/first-contact/ --seed 42
 ```
+
+## 📱 Phones, keyboards and accessibility
+
+| Before → after, 375 px | Before → after, 320 px |
+|:-:|:-:|
+| ![375 px before and after](docs/mobile/375-game.png) | ![320 px before and after](docs/mobile/320-game.png) |
+| ![375 px ending before and after](docs/mobile/375-ending.png) | ![320 px ending before and after](docs/mobile/320-ending.png) |
+
+- **Phones:** below 700 px the game becomes one scrolling column: scene, mission, transcript and input, then the phrasebook. Full games play at **375 px and 320 px** wide with every move a real tap; at every mission the test checks that nothing overflows the screen and that no visible control is smaller than 24×24 px.
+- **Keyboard only:** every action works with Tab, Shift+Tab, Enter and Space (arrow keys also move you in the Rescue). Focus is always visible, survives the screen re-rendering, moves to the scene when the game starts and to the result card at the end. A full game has been played with the keyboard alone, no mouse.
+- **Screen readers:** scene objects are named buttons ("Point at the red stones"), the alien's lines are a live region, the transcript is a log, the notes are tabs. [axe-core](https://github.com/dequelabs/axe-core) reports **0 WCAG 2.2 A/AA violations** on the intro, a mission screen (desktop and 375 px) and the ending card.
+- **Reduced motion:** with `prefers-reduced-motion`, the starfield is still, the typewriter and fade-ins are skipped, and no looping animation runs.
+
+```bash
+uvicorn app:app --port 8000 &
+python -m tools.live_playthrough http://127.0.0.1:8000/ --width 375 --height 740   # phone
+python -m tools.live_playthrough http://127.0.0.1:8000/ --width 320 --height 568   # small phone
+python -m tools.live_playthrough http://127.0.0.1:8000/ --keyboard                 # no mouse
+python -m tools.ui_audit http://127.0.0.1:8000/       # axe-core, reduced motion, blocked-CDN recovery
+```
+
+Honest limits: axe could not decide contrast for text drawn over gradients or the starfield (it reports those as "incomplete", not failed), so that text was checked only by eye. The game was played by an automated player through real browser input, not by people using assistive technology.
 
 ---
 
@@ -130,6 +157,16 @@ This needs Python 3.11+. There's no API key, no database and no build step.
 | Add AI-written flavour text | Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`) |
 
 > **Gemini never speaks for the alien.** It only writes the English dossier *about* the alien. Every alien word comes from the local, deterministic language engine. Without a key, a local dossier is used instead.
+
+**What is verified, and how.** No Gemini API key was available while building this, so:
+
+| Part | Verified against |
+|---|---|
+| Game fully playable with no key; no network call at all without one | Real runs (every test and playthrough runs keyless) |
+| Request format: URL, model override, key in the `x-goog-api-key` header (never the URL), prompt forbids alien words | A local fake Gemini server, over real HTTP (`tests/test_gemini.py`) |
+| Response parsing and clean-up (markdown stripped, 700-character cap) | The fake server returning a response in Gemini's documented `generateContent` format (`tests/fixtures/`, hand-written, not recorded from Google) |
+| Timeout, HTTP 429/500, safety-blocked, empty and malformed replies all fall back to the local dossier | The fake server misbehaving; the timeout is a real socket timeout |
+| Google's real service | **Not verified.** Set `GEMINI_API_KEY` and open a new game to try it; the dossier's `source` is `gemini` when it worked |
 
 ---
 
@@ -234,7 +271,7 @@ How it shows its feelings in the browser:
 ## 🏗 Architecture
 
 ```
-app.py                 FastAPI: game lifecycle, action endpoints, JSON autosaves
+app.py                 FastAPI: adapts the router to HTTP, bounded JSON autosaves
 web.py                 browser router for the static build (runs in Pyodide, saves to localStorage)
 contact/
   api.py               framework-free API router shared by app.py and web.py
@@ -244,12 +281,16 @@ contact/
   missions.py          the five missions
   game.py              scene, actions, scoring, endings, replayable saves
   lore.py              local dossier + optional Gemini flavour text
+  storage.py           bounded save storage for the server (TTL + cap, never evicts an active game)
 static/index.html      the whole frontend: HTML/CSS/vanilla JS, SVG alien, WebAudio voice
-tools/                 headless auto-player, live-server playthrough, language sampler
-tests/                 pytest suite (72 tests)
+tools/                 auto-player, HTTP and browser playthroughs, UI audit, GIF recorder, static build
+tests/                 pytest suite (88 tests)
+.github/workflows/     CI: test, build, deploy to gh-pages on every push to master
 ```
 
 **Saves can't drift out of sync.** A save is just `{seed, actions}`. Loading replays the actions against the deterministic engine, and games survive a server restart.
+
+**Server storage is bounded.** At most 200 games are kept in memory, least recently used first out; an evicted game is rebuilt from its save on its next request. Saves on disk are deleted after 7 days untouched, or oldest first beyond 5,000. A game touched in the last 30 minutes is never evicted from either. (`contact/storage.py`, `tests/test_storage.py`)
 
 ---
 
@@ -279,7 +320,7 @@ All endpoints use JSON. Each action returns:
 ## 🧪 Verify it yourself
 
 ```bash
-pytest                                        # 72 tests
+pytest                                        # 88 tests
 python -m tools.autoplay 42 2026 --verbose    # a fair learner plays every mission headlessly
 python -m tools.autoplay 42 --skill 0.35      # ...or a careless one (watch the ending change)
 uvicorn app:app --port 8000 &
@@ -300,12 +341,13 @@ A careless learner (35% care) lands on *The Envoy* or *Static*. In a sweep of 12
 
 ## 🗺 Roadmap
 
-- [ ] Recorded gameplay GIF and a short trailer
+- [x] Recorded gameplay GIF
+- [ ] A short trailer with sound
 - [ ] Relative clauses and conjunctions (*"the stone that you threw"*)
 - [ ] Speech input: say alien words aloud and match them against the language's sounds
 - [ ] Dialects: two aliens whose languages share roots but differ in sound changes
 - [ ] Linguist mode: reveal the full grammar after the ending and compare it with what you worked out
-- [ ] Mobile layout
+- [x] Mobile layout
 
 ---
 

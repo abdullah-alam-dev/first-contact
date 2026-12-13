@@ -14,6 +14,8 @@ import urllib.request
 
 from .game import Game
 
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models"  # tests point this at a local fake
+
 ORIGINS = ["a tidally locked world where it is always dusk", "an ocean moon under a green gas giant",
            "a ring of hollowed asteroids", "a desert planet that sings when the wind rises",
            "a world of glass forests and slow, enormous tides"]
@@ -47,7 +49,7 @@ def gemini(g: Game, timeout: float = 8.0) -> str | None:
         "or quotes; use no alien vocabulary besides the two names given. Third person, cinematic, understated.")
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
     req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        f"{ENDPOINT}/{model}:generateContent",
         data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:

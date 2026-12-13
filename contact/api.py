@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import re
 import secrets
+import time
+from collections import OrderedDict
 from typing import Callable
 
 from .game import Game, normalize_seed
@@ -76,11 +78,22 @@ def _args(kind: str, body: dict) -> dict:
 
 
 class Api:
+    """Live games are cached in memory, least recently used last, bounded by `max_games`.
+
+    Eviction from memory never loses anything: every action is stored first, and an evicted game is
+    rebuilt from its save on its next request (saves replay deterministically). Even so, a game used
+    within the last `active` seconds is never evicted, so nobody pays a reload mid-play; if every
+    cached game is active, the cache is allowed to exceed the cap until some go quiet.
+    """
+
     def __init__(self, load: Callable[[str], dict | None], store: Callable[[str, dict], None],
                  games: dict[str, Game] | None = None, lore: Callable[[Game], dict] = backstory,
-                 new_id: Callable[[], str] = lambda: secrets.token_hex(6)):
+                 new_id: Callable[[], str] = lambda: secrets.token_hex(6),
+                 max_games: int = 200, active: float = 1800, clock: Callable[[], float] = time.monotonic):
         self.load, self.store, self.lore_for, self.new_id = load, store, lore, new_id
-        self.games: dict[str, Game] = {} if games is None else games
+        self.games: dict[str, Game] = OrderedDict() if games is None else games
+        self.max_games, self.active, self.clock = max_games, active, clock
+        self.seen: dict[str, float] = {}
         self.lore: dict[str, dict] = {}
 
     # ---------------------------------------------------------------- routing
@@ -121,12 +134,33 @@ class Api:
             if save is None:
                 raise ApiError(404, "no such game")
             self.games[gid] = Game.load(save)
+        self._touch(gid)
         return self.games[gid]
+
+    def _touch(self, gid: str) -> None:
+        self.seen[gid] = self.clock()
+        if isinstance(self.games, OrderedDict):
+            self.games.move_to_end(gid)
+        self.evict()
+
+    def evict(self) -> list[str]:
+        """Drop least-recently-used games beyond `max_games`, skipping any still active."""
+        now, gone = self.clock(), []
+        for gid in list(self.games):
+            if len(self.games) <= self.max_games:
+                break
+            if now - self.seen.get(gid, now) > self.active:
+                del self.games[gid]
+                self.seen.pop(gid, None)
+                self.lore.pop(gid, None)
+                gone.append(gid)
+        return gone
 
     def _start(self, g: Game) -> dict:
         gid = self.new_id()
         self.games[gid] = g
         self.store(gid, g.save())
+        self._touch(gid)
         return {"game_id": gid, "lines": [g.public_line(l) for l in g.log], "discoveries": [], "state": g.state()}
 
     def new(self, seed=None) -> dict:

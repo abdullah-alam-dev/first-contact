@@ -31,6 +31,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .aurora{position:absolute;left:-20%;right:-20%;top:-10%;height:55%;background:radial-gradient(ellipse at 30% 60%,hsla(var(--hue),90%,60%,.16),transparent 60%),radial-gradient(ellipse at 70% 40%,hsla(calc(var(--hue) + 60),90%,60%,.12),transparent 55%);filter:blur(30px);animation:aur 18s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translateX(8%) scaleY(1.15)}}
 .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+#stage{position:absolute;inset:0;overflow:clip}#objects{position:absolute;inset:0}
+.obj{z-index:2}#o-water{z-index:1}#o-tree,#o-light,#o-ship{z-index:0}  /* big backdrop objects never swallow taps on small ones */
 #mission,#ov,#subtitle{z-index:3}
 #scene.night::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 40% 60%,transparent 30%,#000c 100%);pointer-events:none;transition:opacity 2s}
 .pool{position:absolute;left:40%;bottom:2%;width:34%;height:16%;transform:translateX(-50%);background:radial-gradient(ellipse,hsla(var(--hue),100%,70%,calc(.12 + var(--glow)*.25)),transparent 70%);pointer-events:none}
@@ -38,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fly{position:absolute;width:3px;height:3px;border-radius:50%;background:#bff;box-shadow:0 0 8px 2px #7fe3ff88;animation:fly 9s ease-in-out infinite alternate;pointer-events:none}
 @keyframes fly{33%{transform:translate(30px,-24px);opacity:.3}66%{transform:translate(-18px,-50px)}100%{transform:translate(12px,-10px);opacity:.9}}
 .fog{position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:linear-gradient(transparent,#0b1428cc);pointer-events:none}
-.obj{position:absolute;transform:translate(-50%,-50%);cursor:crosshair;transition:filter .3s,transform .3s;filter:drop-shadow(0 0 6px #0008)}
+.obj{position:absolute;transform:translate(-50%,-50%);cursor:crosshair;background:none;border:0;padding:0;color:inherit;line-height:0;transition:filter .3s,transform .3s;filter:drop-shadow(0 0 6px #0008)}
 .obj:hover{filter:drop-shadow(0 0 14px #9df) brightness(1.2);transform:translate(-50%,-52%) scale(1.06)}
 .obj::after{content:"";position:absolute;inset:-14px;border:1px dashed #9df0;border-radius:50%;transition:.3s}
 .obj:hover::after{border-color:#9df8}
@@ -135,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat{font-size:12px;color:var(--dim);margin:2px 0 10px}
 .word{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:10px;border:1px solid transparent;margin-bottom:4px;background:#ffffff05}
 .word:hover{border-color:var(--line)}
-.word .f{font-family:var(--mono);font-size:16px;cursor:pointer}.word .f:hover{color:var(--accent)}
+.word .f{font-family:var(--mono);font-size:16px;cursor:pointer;background:none;border:0;padding:0;text-align:left;justify-self:start;min-width:32px;min-height:26px}.word .f:hover{color:var(--accent)}
 .word .m{font-size:12px;color:var(--dim)}.word.confirmed .m{color:var(--good)}.word.hunch .m,.word.guessed .m{color:var(--gold)}
 .word .tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);align-self:center;text-align:right}
 .word .gbtn{grid-column:2;font-size:11px;background:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--dim)}
@@ -159,7 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ln.you .fix b{font-family:var(--mono);font-weight:400}
 .ln.narrator{color:#9aa8c8;font-style:italic}.ln.system{justify-content:center;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:11px;padding:6px 0}
 #bank{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 18px 0;scrollbar-width:thin}
-.chip{flex:none;font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:14px;border:1px solid #7dffb244;background:#7dffb20d;white-space:nowrap}
+.chip{flex:none;color:inherit;font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:14px;border:1px solid #7dffb244;background:#7dffb20d;white-space:nowrap}
 .chip small{font-family:"Segoe UI",sans-serif;color:var(--dim);margin-left:5px;font-size:10px}
 .chip.h{border-color:#ffcf6b44;background:#ffcf6b0a}
 .chip:hover{border-color:var(--accent)}
@@ -198,7 +200,69 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 body.still *,body.still *::before,body.still *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
 body.still #app{opacity:1}
+/* ---------- boot progress (static build) */
+#boot{margin:18px auto 0;max-width:360px;font-size:13px;color:var(--dim);display:none}
+#boot.on{display:block}
+#boot .bbar{height:4px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-bottom:8px}
+#boot .bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d8dff,var(--accent));transition:width .4s}
+#boot.err{color:var(--bad)}#boot.err .bbar i{background:var(--bad)}
+#retry{margin-top:10px}
+/* ---------- accessibility */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.obj:focus-visible::after{border:2px solid var(--accent);transition:none}
+#inp:focus-visible{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .toast{animation:none!important}.fly,.aurora{display:none}
+}
 @media (max-width:1100px){#app{grid-template-columns:minmax(0,1fr) 280px}#toasts{right:296px}#mission{width:250px}#ov{width:290px}}
+/* ---------- phones: one scrolling column (scene, mission, transcript + input, phrasebook) */
+@media (max-width:700px){
+  html,body{overflow:auto;height:auto}
+  #app{display:flex;flex-direction:column;height:auto;min-height:100vh}
+  #top{flex-wrap:wrap;gap:6px 12px;padding:8px 12px;position:sticky;top:0}
+  .logo{font-size:11px;letter-spacing:.24em}
+  #who{order:5;flex-basis:100%;font-size:12px}
+  #pips{order:6;flex-basis:100%;margin:0;flex-wrap:wrap;gap:4px}
+  .pip{font-size:10.5px;padding:3px 8px}.pip:not(.now) .pt{display:none}
+  .meter{width:auto;flex:1;min-width:84px}
+  #sound{min-height:36px}
+  #scene{display:flex;flex-direction:column;overflow:visible;min-height:0}
+  #stage{position:relative;inset:auto;height:max(270px,80vw)}
+  #scene.night::after{bottom:auto;height:max(270px,80vw)}
+  #mission,#ov{position:static;width:auto;margin:10px 10px 0;max-width:none}
+  #ov .panel{position:static}
+  #objects{inset:2% 13% 28% 5%}  /* keep objects clear of the edges and the subtitle band */
+  .obj{scale:.55}#o-ship{scale:.4;translate:-13% 0}
+  #alienWrap{height:66%}
+  #subtitle{bottom:8px;max-width:96%}#subtitle .say{padding:6px 12px;gap:2px 10px}#subtitle .narr{font-size:12.5px;margin-top:4px}
+  .tok .f{font-size:17px}
+  #bottom{min-height:auto;margin-top:10px}
+  #log{max-height:40vh;min-height:150px;padding:8px 12px}
+  .ln .who{width:46px}
+  #bank{padding:6px 12px 0}
+  .chip{padding:8px 12px;font-size:13px}
+  #inputRow{padding:8px 10px 10px;gap:6px}
+  #inp{min-width:0;padding:10px}
+  #inputRow .btn{min-height:44px;padding:9px 12px}
+  #ac{left:10px;right:10px;bottom:64px;min-width:0}
+  #ac div{padding:10px 12px}
+  #side{border-left:0;border-top:1px solid var(--line);max-height:75vh}
+  #tabs button{min-height:46px}
+  .word .gbtn{padding:6px 12px;min-height:34px}.word .f{min-height:34px;min-width:44px}
+  .items{grid-template-columns:repeat(2,1fr)}
+  .item .st button{width:36px;height:36px;font-size:16px}
+  .choice{min-height:46px}
+  .arrows{grid-template-columns:repeat(3,56px)}.arrows button{height:48px}
+  #toasts{right:8px;left:8px;top:auto;bottom:12px;gap:6px}.toast{max-width:none;font-size:12.5px;padding:7px 11px}
+  .introInner .go{flex-wrap:wrap}
+  #ending{overflow:auto;place-items:start center;padding:9vh 0}
+  .card{width:calc(100vw - 20px);padding:22px 18px}
+  .card .k{padding-right:58px}.card h2{font-size:28px;padding-right:60px}.card .grade{font-size:56px;right:18px;top:14px}
+  .card .stats{flex-wrap:wrap;gap:12px 22px}.card .stats b{font-size:22px}
+  .card .row .btn{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -211,14 +275,15 @@ body.still #app{opacity:1}
     <div class="tag">An alien is trying to talk to you. Learn its language.</div>
     <div class="tag2">There is no translator. Every seed invents a language no human has ever heard.</div>
     <div class="go">
-      <input id="seedIn" placeholder="seed (optional)" maxlength="40">
+      <label class="sr" for="seedIn">Seed (optional)</label><input id="seedIn" placeholder="seed (optional)" maxlength="40">
       <button class="btn" id="begin">Make contact</button>
     </div>
+    <div id="boot" role="status" aria-live="polite"><div class="bbar"><i></i></div><span id="bootMsg"></span><br><button class="btn ghost" id="retry" hidden>Retry</button></div>
     <div id="dossier"></div>
   </div>
 </div>
 <!-- ================= ENDING ================= -->
-<div id="ending" class="cine"><div class="card" id="card"></div></div>
+<div id="ending" class="cine" role="dialog" aria-modal="true" aria-labelledby="endTitle"><div class="card" id="card"></div></div>
 
 <div id="app">
   <header id="top">
@@ -227,13 +292,14 @@ body.still #app{opacity:1}
     <div id="pips"></div>
     <div class="meter" id="mFl">Fluency <span></span><div class="bar"><div class="fill"></div></div></div>
     <div class="meter" id="mTr">Trust <span></span><div class="bar"><div class="fill"></div></div></div>
-    <button id="sound" title="Alien voice on/off">♪ voice</button>
+    <button id="sound" title="Alien voice on/off" aria-pressed="true">♪ voice</button>
   </header>
 
-  <main id="scene">
-    <svg id="sky"></svg>
+  <main id="scene" aria-label="The valley. Point at things to hear their names.">
+    <div id="stage">
+    <svg id="sky" aria-hidden="true"></svg>
     <div class="aurora"></div>
-    <svg class="ridge" viewBox="0 0 1000 400" preserveAspectRatio="none">
+    <svg class="ridge" aria-hidden="true" viewBox="0 0 1000 400" preserveAspectRatio="none">
       <path d="M0 210 L80 150 L150 190 L240 110 L330 180 L420 130 L520 200 L610 120 L700 170 L790 100 L880 160 L1000 120 L1000 400 L0 400Z" fill="#0b1326"/>
       <path d="M0 270 L120 230 L230 260 L340 220 L470 262 L600 228 L720 258 L860 220 L1000 250 L1000 400 L0 400Z" fill="#0a1020"/>
       <path d="M0 330 Q250 300 500 320 T1000 312 L1000 400 L0 400Z" fill="#070c18"/>
@@ -242,7 +308,7 @@ body.still #app{opacity:1}
     <div id="flies"></div>
     <div id="objects"></div>
     <div id="alienWrap">
-      <svg id="alien" viewBox="0 0 240 400">
+      <svg id="alien" viewBox="0 0 240 400" aria-hidden="true">
         <defs>
           <radialGradient id="skinGrad" cx="40%" cy="30%" r="80%"><stop offset="0" style="stop-color:hsl(var(--hue) 80% 72%)"/><stop offset=".55" style="stop-color:var(--skin)"/><stop offset="1" style="stop-color:var(--skin2)"/></radialGradient>
           <radialGradient id="eyeGrad" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#03060c"/></radialGradient>
@@ -287,28 +353,29 @@ body.still #app{opacity:1}
       </svg>
     </div>
     <div class="fog"></div>
-    <section id="mission"></section>
+    <div id="subtitle" aria-live="polite"></div>
+    </div>
+    <section id="mission" aria-label="Current mission"></section>
     <div id="ov"></div>
-    <div id="subtitle"></div>
   </main>
 
-  <aside id="side">
-    <nav id="tabs"><button data-t="words" class="on">Phrasebook</button><button data-t="grammar">Grammar</button><button data-t="journal">Journal</button></nav>
-    <div id="tabBody"></div>
-  </aside>
-
-  <section id="bottom">
-    <div id="log"></div>
-    <div id="bank"></div>
+  <section id="bottom" aria-label="Conversation">
+    <div id="log" role="log" aria-label="Transcript" tabindex="0"></div>
+    <div id="bank" role="group" aria-label="Words you know"></div>
     <div id="inputRow">
-      <div id="ac"></div>
-      <input id="inp" autocomplete="off" spellcheck="false" placeholder="Speak in its language… (click words to build, Tab to complete)">
+      <div id="ac" role="listbox" aria-label="Suggestions"></div>
+      <input id="inp" autocomplete="off" spellcheck="false" aria-label="Speak in its language" placeholder="Speak in its language… (click words to build, Tab to complete)">
       <button class="btn" id="send">Say</button>
       <button class="btn ghost" id="again" title="Ask it to repeat, slowly">↻ slower</button>
     </div>
   </section>
+
+  <aside id="side" aria-label="Your notes">
+    <nav id="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="tabBody" data-t="words" class="on">Phrasebook</button><button role="tab" aria-selected="false" aria-controls="tabBody" data-t="grammar">Grammar</button><button role="tab" aria-selected="false" aria-controls="tabBody" data-t="journal">Journal</button></nav>
+    <div id="tabBody" role="tabpanel" tabindex="0"></div>
+  </aside>
 </div>
-<div id="toasts"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -324,23 +391,44 @@ let prevTok = {}, freshWords = new Set(), offerSel = {}, acIdx = 0, acList = [];
 const STATIC = /*FC_STATIC*/false, PY_FILES = /*FC_FILES*/[], PY_VER = /*FC_VER*/"dev";
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 let pyEngine = null;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function bootStatus(msg, pct, err = false) {
+  const b = $("#boot"); b.classList.add("on"); b.classList.toggle("err", err);
+  $("#bootMsg").textContent = msg; $("#boot .bbar i").style.width = pct + "%";
+  $("#retry").hidden = !err;
+}
+function within(ms, promise, what) {  // a stalled CDN must fail loudly, not hang forever
+  return Promise.race([promise, new Promise((_, no) => setTimeout(() => no(new Error(`${what} timed out`)), ms))]);
+}
 function engine() {
   return pyEngine = pyEngine || (async () => {
-    await new Promise((ok, fail) => {
-      const s = document.createElement("script");
-      s.src = PYODIDE + "pyodide.js"; s.onload = ok; s.onerror = () => fail(new Error("could not load Pyodide"));
+    bootStatus("Downloading the language engine (Python for the browser)…", 8);
+    document.querySelectorAll("script[data-pyodide]").forEach(s => s.remove());
+    await within(30000, new Promise((ok, fail) => {
+      const s = document.createElement("script"); s.dataset.pyodide = "1";
+      s.src = PYODIDE + "pyodide.js"; s.onload = ok; s.onerror = () => fail(new Error("could not load pyodide.js"));
       document.head.appendChild(s);
-    });
-    const py = await loadPyodide({indexURL: PYODIDE});
+    }), "pyodide.js");
+    bootStatus("Starting Python (about 10 MB, first visit only)…", 30);
+    const slow = setTimeout(() => {  // a blocked or crawling download never errors by itself: say so, offer Retry
+      bootStatus("Still starting Python. This is taking longer than usual: a slow connection, or something is blocking cdn.jsdelivr.net. Keep waiting, or retry.", 45);
+      $("#retry").hidden = false;
+    }, 45000);
+    const py = await within(240000, loadPyodide({indexURL: PYODIDE}), "Python start-up").finally(() => clearTimeout(slow));
+    bootStatus("Loading the language…", 75);
     py.FS.mkdirTree("/app/contact");
-    await Promise.all(PY_FILES.map(async f => {
+    let n = 0;
+    await within(60000, Promise.all(PY_FILES.map(async f => {
       const r = await fetch(`${f}?v=${PY_VER}`);
       if (!r.ok) throw new Error(`could not load ${f}`);
       py.FS.writeFile(`/app/${f}`, await r.text());
-    }));
+      bootStatus(`Loading the language… ${++n}/${PY_FILES.length}`, 75 + 20 * n / PY_FILES.length);
+    })), "the game files");
     py.runPython("import sys; sys.path.insert(0, '/app')");
-    return py.pyimport("web");
-  })();
+    const web = py.pyimport("web");
+    bootStatus("Ready.", 100);
+    return web;
+  })().catch(e => { pyEngine = null; throw e; });  // let Retry start over
 }
 async function api(path, body) {
   if (STATIC) {
@@ -360,12 +448,26 @@ async function act(kind, body = {}) {
   catch (e) { console.error(e); toast("The signal crackled — try again.", "grammar"); }
   finally { busy = false; }
 }
+function focusKey(el) {
+  if (!el || el === document.body || !el.tagName) return null;
+  if (el.id) return "#" + el.id;
+  const data = Object.entries(el.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(v)}"]`).join("");
+  const host = el.parentElement && el.parentElement.closest("[id]");
+  return (host ? "#" + host.id + " " : "") + el.tagName.toLowerCase() + (el.classList[0] ? "." + CSS.escape(el.classList[0]) : "") + data;
+}
+function keepFocus(fn) {  // re-rendering replaces elements; put keyboard focus back on the equivalent one
+  const a = document.activeElement, key = focusKey(a);
+  fn();
+  if (!key || document.contains(a)) return;
+  const n = document.querySelector(key) || (a.closest && (a.closest("#ov") || a.closest("#tabBody")) ? $("#inp") : null);
+  if (n) n.focus({preventScroll: true});
+}
 function handle(res) {
   GID = res.game_id || GID; lastAct = Date.now();  // the quiet-player timer counts from the alien's latest reply
   localStorage.setItem("fc_game", GID);
   const firstTime = !S;
   S = res.state;
-  render();
+  keepFocus(render);
   (res.discoveries || []).filter(d => d.kind !== "heard").forEach((d, i) => setTimeout(() => toast(d.text, d.kind), 400 + i * 500));
   play(res.lines || []);
   if (S.ending) setTimeout(showEnding, firstTime ? 0 : 5200);
@@ -386,13 +488,14 @@ function introStars() {
   size(); addEventListener("resize", size);
   (function frame() {
     if ($("#intro").style.display === "none") return;
+    if (REDUCED) { for (const s of stars) s.z = Math.random() * w; }
     x.fillStyle = "#000"; x.fillRect(0, 0, w, h);
     for (const s of stars) {
       s.z -= 1.6; if (s.z < 1) s.z = w;
       const k = 260 / s.z, px = s.x * k + w / 2, py = s.y * k + h / 2, r = Math.max(.2, 1.8 - s.z / w * 1.8);
       x.fillStyle = `rgba(190,220,255,${1 - s.z / w})`; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
     }
-    requestAnimationFrame(frame);
+    if (!REDUCED) requestAnimationFrame(frame);
   })();
 }
 
@@ -415,11 +518,11 @@ function icon(kind, color, n = 1, small = false) {
     case "rope": b = `<g fill="none" stroke="${c}" stroke-width="5"><ellipse cx="50" cy="44" rx="34" ry="14"/><ellipse cx="50" cy="40" rx="26" ry="10"/><ellipse cx="50" cy="36" rx="17" ry="7"/></g><path d="M84 44 Q96 54 90 66" stroke="${c}" stroke-width="5" fill="none"/>`; break;
     case "light": b = `<rect x="28" y="40" width="4" height="100" fill="#2a3550"/><circle cx="30" cy="30" r="22" fill="#fff3b0" opacity=".25" filter="blur(6px)" class="twinkle"/><path d="M18 20 L42 20 L38 44 L22 44Z" fill="#ffe9a0"/><rect x="16" y="14" width="28" height="6" rx="2" fill="#2a3550"/>`; break;
   }
-  return `<svg viewBox="${vb}" ${w ? `width="${w}"` : ""}>${b}</svg>`;
+  return `<svg viewBox="${vb}" ${w ? `width="${w}"` : ""} aria-hidden="true" focusable="false">${b}</svg>`;
 }
 function renderObjects() {
   const fire = S.scene.find(o => o.id === "fire");
-  $("#objects").innerHTML = (fire ? `<div class="firelight" style="left:${fire.x}%;top:${fire.y}%"></div>` : "") + S.scene.map(o => `<div class="obj" id="o-${o.id}" style="left:${o.x}%;top:${o.y}%" title="Point at it">${icon(o.icon, o.color, o.count)}</div>`).join("");
+  $("#objects").innerHTML = (fire ? `<div class="firelight" style="left:${fire.x}%;top:${fire.y}%"></div>` : "") + S.scene.map(o => `<button class="obj" id="o-${o.id}" style="left:${o.x}%;top:${o.y}%" title="Point at it" aria-label="Point at the ${esc([o.count > 1 ? o.count : "", o.color, o.id].filter(Boolean).join(" "))}">${icon(o.icon, o.color, o.count)}</button>`).join("");
   S.scene.forEach(o => $(`#o-${o.id}`).onclick = () => act("point", {obj: o.id}));
 }
 
@@ -514,7 +617,7 @@ function showLine(l) {
 function render() {
   const a = S.alien, sc = S.scores;
   $("#who").innerHTML = `<b>${esc(a.name)}</b>, ${esc(a.title)} · speaks <b>${esc(S.language.name)}</b> · seed ${esc(S.seed)}`;
-  $("#pips").innerHTML = S.missions.map((m, i) => `<span class="pip ${m.done ? "done" : i === S.mission.index ? "now" : ""}">${i + 1} ${esc(m.title)}</span>`).join("");
+  $("#pips").innerHTML = S.missions.map((m, i) => `<span class="pip ${m.done ? "done" : i === S.mission.index ? "now" : ""}" title="${esc(m.title)}">${i + 1}<span class="pt"> ${esc(m.title)}</span></span>`).join("");
   $("#mFl span").textContent = `${sc.fluency} · ${sc.grade}`; $("#mFl .fill").style.width = sc.fluency + "%";
   $("#mTr span").textContent = sc.trust; $("#mTr .fill").style.width = sc.trust + "%";
   if (!$("#objects").children.length) renderObjects();
@@ -529,15 +632,15 @@ function renderMission() {
   if (m.ui.mode === "quiz" && m.ui.target) $(`#o-${m.ui.target}`)?.classList.add("quiz");
 }
 function renderTab() {
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.t === tab); b.setAttribute("aria-selected", b.dataset.t === tab); });
   const pb = S.phrasebook, body = $("#tabBody");
   if (tab === "words") {
     body.innerHTML = `<div class="stat">${pb.confirmed} known · ${pb.heard} heard · click a word to use it</div>` + (pb.words.length ? "" : `<div class="stat">Nothing yet. Point at things in the scene and listen.</div>`) +
       pb.words.slice().reverse().map(w => `<div class="word ${w.status} ${freshWords.has(w.form) ? "fresh" : ""}" data-f="${esc(w.form)}">
-        <span class="f">${esc(w.form)}${w.plural ? ` <small style="color:var(--dim);font-size:11px">· ${esc(w.plural)}</small>` : ""}</span>
+        <button class="f" data-f="${esc(w.form)}" title="Use it in your sentence">${esc(w.form)}${w.plural ? ` <small style="color:var(--dim);font-size:11px">· ${esc(w.plural)}</small>` : ""}</button>
         <span class="tag">${w.status === "confirmed" ? esc(w.cat === "act" ? "action" : w.cat === "qual" ? "quality" : w.cat === "part" ? "particle" : w.cat === "intj" ? "word" : w.cat === "pron" ? "pronoun" : w.cat === "dir" ? "direction" : w.cat === "num" ? "number" : "thing") : w.status}</span>
-        <span class="m">${w.gloss ? esc(w.gloss) : "???"}</span>${w.status !== "confirmed" ? `<button class="gbtn">guess</button>` : ""}</div>`).join("");
-    $$(".word .f").forEach(e => e.onclick = () => addWord(e.parentElement.dataset.f));
+        <span class="m">${w.gloss ? esc(w.gloss) : "???"}</span>${w.status !== "confirmed" ? `<button class="gbtn" data-f="${esc(w.form)}" aria-label="Guess what ${esc(w.form)} means">guess</button>` : ""}</div>`).join("");
+    $$(".word .f").forEach(e => e.onclick = () => addWord(e.dataset.f));
     $$(".word .gbtn").forEach(b => b.onclick = () => openGuess(b.parentElement));
     freshWords.clear();
   } else if (tab === "grammar") {
@@ -549,7 +652,7 @@ function renderTab() {
 function openGuess(el) {
   if (el.querySelector("form")) return;
   const f = document.createElement("form");
-  f.innerHTML = `<input placeholder="I think it means…" maxlength="30"><button class="gbtn" style="grid-column:auto">act it out</button>`;
+  f.innerHTML = `<input placeholder="I think it means…" maxlength="30" aria-label="What you think ${esc(el.dataset.f)} means"><button class="gbtn" style="grid-column:auto">act it out</button>`;
   el.appendChild(f); f.querySelector("input").focus();
   f.onsubmit = e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); if (v) act("guess", {form: el.dataset.f, meaning: v}); };
 }
@@ -569,8 +672,8 @@ function renderLog() {
 function known() { return S.phrasebook.words.filter(w => w.status !== "heard" || true); }
 function renderBank() {
   const ws = S.phrasebook.words.filter(w => w.status === "confirmed" || w.status === "hunch");
-  $("#bank").innerHTML = ws.map(w => `<span class="chip ${w.status === "hunch" ? "h" : ""}" data-f="${esc(w.form)}">${esc(w.form)}<small>${esc(w.gloss)}</small></span>`).join("") +
-    ws.filter(w => w.plural).map(w => `<span class="chip" data-f="${esc(w.plural)}">${esc(w.plural)}<small>${esc(w.gloss)}+</small></span>`).join("");
+  $("#bank").innerHTML = ws.map(w => `<button class="chip ${w.status === "hunch" ? "h" : ""}" data-f="${esc(w.form)}" title="Add to your sentence">${esc(w.form)}<small>${esc(w.gloss)}</small></button>`).join("") +
+    ws.filter(w => w.plural).map(w => `<button class="chip" data-f="${esc(w.plural)}" title="Add to your sentence (plural)">${esc(w.plural)}<small>${esc(w.gloss)}+</small></button>`).join("");
   $$("#bank .chip").forEach(c => c.onclick = () => addWord(c.dataset.f));
 }
 function addWord(f) {
@@ -580,11 +683,11 @@ function renderOverlay() {
   const ui = S.mission.ui, ov = $("#ov");
   if (ui.mode === "trade") {
     ov.innerHTML = `<div class="panel"><h3>Your satchel</h3><div class="items">${ui.inventory.map(it => `<div class="item ${offerSel[it.key] ? "sel" : ""}">${icon(it.icon, it.color, 1, true)}<div>×${it.count}</div>
-      <div class="st"><button data-k="${it.key}" data-d="-1">−</button><b>${offerSel[it.key] || 0}</b><button data-k="${it.key}" data-d="1">+</button></div></div>`).join("")}</div>
+      <div class="st"><button data-k="${it.key}" data-d="-1" aria-label="One fewer ${esc(it.key.replace(/_/g, " "))}">−</button><b aria-label="${offerSel[it.key] || 0} ${esc(it.key.replace(/_/g, " "))} selected">${offerSel[it.key] || 0}</b><button data-k="${it.key}" data-d="1" aria-label="One more ${esc(it.key.replace(/_/g, " "))}">+</button></div></div>`).join("")}</div>
       <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button class="btn gold" id="offer">Offer</button><span style="font-size:12px;color:var(--dim)">Give exactly what it asks for.</span></div></div>`;
     $$("#ov .st button").forEach(b => b.onclick = () => {
       const it = ui.inventory.find(x => x.key === b.dataset.k);
-      offerSel[b.dataset.k] = Math.max(0, Math.min(it.count, (offerSel[b.dataset.k] || 0) + +b.dataset.d)); renderOverlay();
+      offerSel[b.dataset.k] = Math.max(0, Math.min(it.count, (offerSel[b.dataset.k] || 0) + +b.dataset.d)); keepFocus(renderOverlay);
     });
     $("#offer").onclick = () => { const items = Object.entries(offerSel).filter(([, c]) => c > 0).map(([key, count]) => ({key, count})); offerSel = {}; act("offer", {items}); };
   } else if (ui.mode === "ask") {
@@ -597,10 +700,10 @@ function renderOverlay() {
     const cells = ui.grid.flatMap((row, y) => [...row].map((c, x) => {
       const at = p => p && p[0] === y && p[1] === x;
       const m = at(ui.child) ? `<span class="kid"></span>` : at(ui.alien) && ui.phase === "guide" ? `<span style="color:hsl(var(--hue) 90% 70%)">◆</span>` : at(ui.you) && ui.phase === "follow" ? "◉" : at(ui.ledge) ? "·" : "";
-      return `<div class="cell ${c === "#" ? "wall" : ""} ${at(ui.ledge) ? "ledge" : ""}">${m}</div>`;
+      return `<div class="cell ${c === "#" ? "wall" : ""} ${at(ui.ledge) ? "ledge" : ""}" aria-hidden="true">${m}</div>`;
     })).join("");
     ov.innerHTML = `<div class="panel"><h3>The canyon</h3><div class="grid">${cells}</div>` + (ui.phase === "follow"
-      ? `<p style="font-size:12.5px;color:var(--dim);margin:0 0 8px">◉ is you. It is calling directions from the ridge — move where it says.</p><div class="arrows"><span></span><button data-d="up">↑</button><span></span><button data-d="left">←</button><button data-d="down">↓</button><button data-d="right">→</button></div>`
+      ? `<p style="font-size:12.5px;color:var(--dim);margin:0 0 8px">◉ is you. It is calling directions from the ridge — move where it says.</p><div class="arrows"><span></span><button data-d="up" aria-label="Move up">↑</button><span></span><button data-d="left" aria-label="Move left">←</button><button data-d="down" aria-label="Move down">↓</button><button data-d="right" aria-label="Move right">→</button></div>`
       : `<p style="font-size:12.5px;color:var(--dim);margin:0">You can see the child <span class="kid"></span>. It (◆) cannot. Tell it which way to go — one step at a time, <b style="color:var(--text)">in its language</b>.</p>`) + `</div>`;
     $$("#ov .arrows button").forEach(b => b.onclick = () => act("move", {dir: b.dataset.d}));
   } else if (ui.mode === "question") {
@@ -642,7 +745,7 @@ $("#inp").addEventListener("keydown", e => {
 });
 $("#send").onclick = send;
 $("#again").onclick = () => act("repeat");
-$("#sound").onclick = () => { voiceOn = !voiceOn; $("#sound").style.opacity = voiceOn ? 1 : .4; };
+$("#sound").onclick = () => { voiceOn = !voiceOn; $("#sound").style.opacity = voiceOn ? 1 : .4; $("#sound").setAttribute("aria-pressed", voiceOn); };
 $$("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; renderTab(); });
 addEventListener("keydown", e => {
   if (document.activeElement === $("#inp") || !S || S.mission.ui.mode !== "map" || S.mission.ui.phase !== "follow") return;
@@ -656,13 +759,15 @@ setInterval(() => { // the alien takes the initiative when you go quiet
 /* ============================== TOASTS & ENDING ============================== */
 function toast(text, kind) {
   const t = document.createElement("div"); t.className = "toast " + kind; t.textContent = text;
-  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 6200);
+  const box = $("#toasts"), max = innerWidth <= 700 ? 2 : 3;  // never bury the scene (everything is also in the journal)
+  while (box.children.length >= max) box.firstChild.remove();
+  box.appendChild(t); setTimeout(() => t.remove(), 6200);
   if (kind === "learned") { const m = text.match(/'([^']+)'\s*—/); if (m) freshWords.add(m[1]); }
 }
 function showEnding() {
   const e = S.ending, el = $("#ending"); el.style.display = "grid";
   $("#card").innerHTML = `<div class="k">First contact · ${esc(e.language)} · seed ${esc(e.seed)}</div><div class="grade">${e.grade}</div>
-    <h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>
+    <h2 id="endTitle">${esc(e.title)}</h2><p>${esc(e.text)}</p>
     <div class="stats"><div><b>${e.fluency}</b>fluency</div><div><b>${e.trust}</b>trust</div><div><b>${e.words}</b>words learned</div><div><b>${e.turns}</b>exchanges</div></div>
     ${e.answer ? `<div style="font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em">Your answer to its question</div><div class="ans">“${esc(e.answer)}”</div><div style="color:var(--dim);font-size:13px;margin-top:2px">It asked: “${esc(e.question_en)}” — you said: “${esc(e.answer_en)}”</div>` : ""}
     <div class="row"><button class="btn gold" id="dl">Download result card</button><button class="btn ghost" id="cp">Copy result</button><button class="btn" id="again2">Meet a new alien</button><button class="btn ghost" id="stay">Keep exploring</button></div>`;
@@ -670,7 +775,8 @@ function showEnding() {
   if (new URLSearchParams(location.search).get("card")) { const img = new Image(); img.src = makeCard().toDataURL(); img.style.cssText = "width:100%;border-radius:12px;margin-top:18px"; $("#card").appendChild(img); }
   $("#cp").onclick = () => { navigator.clipboard?.writeText(shareText()); $("#cp").textContent = "Copied ✓"; };
   $("#again2").onclick = () => { localStorage.removeItem("fc_game"); location.href = location.pathname; };
-  $("#stay").onclick = () => { el.style.display = "none"; };
+  $("#stay").onclick = () => { el.style.display = "none"; $("#inp").focus(); };
+  $("#dl").focus({preventScroll: true});
 }
 function shareText() {
   const e = S.ending;
@@ -701,10 +807,14 @@ function makeCard() {
 }
 
 /* ============================== BOOT ============================== */
-function typeDossier(text, done) {
-  const d = $("#dossier"); let i = 0; d.textContent = "";
-  const iv = setInterval(() => { d.textContent = text.slice(0, i += 3); if (i >= text.length) { clearInterval(iv); setTimeout(done, 1400); } }, 16);
-  $("#intro").onclick = () => { clearInterval(iv); d.textContent = text; done(); $("#intro").onclick = null; };
+function typeDossier(text, finish) {
+  const d = $("#dossier"); let i = REDUCED ? text.length : 0, over = false; d.textContent = REDUCED ? text : "";
+  const done = () => { if (over) return; over = true; clearInterval(iv); clearTimeout(tm); removeEventListener("keydown", key); $("#intro").onclick = null; finish(); };
+  const skip = () => { d.textContent = text; done(); };
+  const key = e => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); skip(); } };
+  let tm = null;
+  const iv = setInterval(() => { d.textContent = text.slice(0, i += 3); if (i >= text.length) { clearInterval(iv); tm = setTimeout(done, 1400); } }, 16);
+  $("#intro").onclick = skip; addEventListener("keydown", key);
 }
 function enter(res) {
   GID = res.game_id;
@@ -712,6 +822,7 @@ function enter(res) {
     typeDossier(l.text, () => {
       $("#intro").style.display = "none"; $("#app").classList.add("on");
       handle(res);
+      const first = $(".obj"); if (first) first.focus({preventScroll: true});
     });
   });
 }
@@ -731,10 +842,18 @@ async function boot() {
     enter(await api("/api/new", {seed: $("#seedIn").value.trim() || null}));
   };
   if (!STATIC) { if (q.get("autostart")) $("#begin").click(); return; }
-  const b = $("#begin"), label = b.textContent;
-  b.disabled = true; b.textContent = "Waking the engine…";
-  engine().then(() => { b.disabled = false; b.textContent = label; if (q.get("autostart")) b.click(); })
-    .catch(e => { console.error(e); b.textContent = "The engine failed to load. Reload the page."; });
+  const b = $("#begin");
+  const start = () => {
+    b.disabled = true;
+    engine().then(() => { b.disabled = false; b.focus(); if (q.get("autostart")) b.click(); })
+      .catch(e => {
+        console.warn("engine failed to load:", e.message);
+        bootStatus("Couldn't load the language engine from cdn.jsdelivr.net (" + e.message + "). Check your connection or content blocker, then retry.", 100, true);
+        $("#retry").focus();
+      });
+  };
+  $("#retry").onclick = () => pyEngine ? location.reload() : start();  // still loading: start over cleanly
+  start();
 }
 boot();
 </script>

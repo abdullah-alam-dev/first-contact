@@ -7,6 +7,7 @@ and stores saves as JSON files.
 from __future__ import annotations
 
 import json
+from collections import OrderedDict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -15,23 +16,16 @@ from fastapi.staticfiles import StaticFiles
 
 from contact.api import Api, ApiError
 from contact.game import Game
+from contact.storage import SaveStore
 
 ROOT = Path(__file__).parent
 SAVES = ROOT / "saves"
-SAVES.mkdir(exist_ok=True)
-GAMES: dict[str, Game] = {}
-
-
-def _read(gid: str) -> dict | None:
-    path = SAVES / f"{gid}.json"  # gid is already validated as 12 hex chars
-    return json.loads(path.read_text()) if path.exists() else None
-
-
-def _write(gid: str, save: dict) -> None:
-    (SAVES / f"{gid}.json").write_text(json.dumps(save))
-
-
-API = Api(load=_read, store=_write, games=GAMES)
+# Bounded storage (see contact/storage.py and Api): at most 200 games in memory (LRU), saves on disk
+# deleted after 7 days untouched or beyond 5,000 (oldest first). A game touched in the last 30 minutes
+# is never evicted from either.
+GAMES: OrderedDict[str, Game] = OrderedDict()
+STORE = SaveStore(lambda: SAVES, max_saves=5000)
+API = Api(load=STORE.load, store=STORE.store, games=GAMES, max_games=200)
 
 app = FastAPI(title="First Contact", version="1.1.0")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")

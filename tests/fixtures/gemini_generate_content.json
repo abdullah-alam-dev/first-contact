@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "**Field dossier.** It came down through the storm like a falling lantern. Xaase, the one they call *the Small Storm*, does not walk so much as bounce, and it watches every gesture as if memorising it. Its language, Shoumexaat, has no word yet for us."
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 112,
+    "candidatesTokenCount": 61,
+    "totalTokenCount": 173
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fixture-not-a-real-response"
+}
