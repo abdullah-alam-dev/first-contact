@@ -1,71 +1,166 @@
-# FIRST CONTACT
+<div align="center">
 
-**An alien is trying to talk to you. Learn its language.**
+# 👽 FIRST CONTACT
 
-An AI alien has landed. It is curious, emotional and desperate to communicate, but it speaks a language no human has ever heard, *invented fresh for every player*. There is no translator. You learn the way a child does: it points at things and names them, repeats itself when you're lost, corrects your grammar, gets frustrated, gets delighted. Five missions depend on real communication, ending with a question you must answer **in its language**. Fluency and trust decide the ending. Every seed is a different language, so no walkthrough can save you.
+### An alien is trying to talk to you. Learn its language.
 
-![First words: pointing at objects to learn their names](docs/first-words.png)
+*A language that has never existed, generated fresh for every player.<br>No translator. No walkthrough. Just you, an alien, and the words between you.*
 
-| The Trade | The Warning | The Rescue |
-|---|---|---|
-| ![trade](docs/trade.png) | ![warning](docs/warning.png) | ![rescue](docs/rescue.png) |
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![No API key](https://img.shields.io/badge/API%20key-not%20required-8A2BE2)](#-quickstart)
+[![Vanilla JS](https://img.shields.io/badge/frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)](static/index.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![Ending and shareable result card](docs/ending.png)
+[**▶ Play online**](#-play-online) · [**Quickstart**](#-quickstart) · [**How to play**](#-how-to-play) · [**The language engine**](#-how-the-language-engine-works) · [**API**](#-api)
 
-> 🎬 *GIF placeholder: a 20-second capture of the first two minutes of play (`docs/first-contact.gif`) belongs here.*
+<br>
+
+<img src="docs/intro.png" alt="First Contact title screen" width="90%">
+
+</div>
 
 ---
 
-## Quickstart
+## ✨ What is this?
+
+An AI alien has landed. It is curious, emotional and desperate to communicate, but it speaks a language no human has ever heard. You learn it the way a child does: it **points at things and names them**, repeats itself when you're lost, **corrects your grammar**, gets frustrated, gets delighted.
+
+Five missions depend on real communication. The last one is a question you must answer **in its language**. Your fluency and its trust in you decide how the story ends.
+
+**Every seed is a different language**, with its own sounds, vocabulary, word order and grammar. A walkthrough can't help you.
+
+<table>
+<tr>
+<td width="33%" align="center">🧬<br><b>Procedural languages</b><br><sub>Sounds, a 120-word vocabulary and grammar built from a seed. Every sentence parses back exactly.</sub></td>
+<td width="33%" align="center">💓<br><b>An alien with feelings</b><br><sub>Four personalities. Trust, fear, curiosity, patience and joy show in its skin, eyes, posture and voice.</sub></td>
+<td width="33%" align="center">📖<br><b>Learn by discovery</b><br><sub>Words move from <code>???</code> to <i>hunch</i> to <b>confirmed</b>. Translations fade in as you learn.</sub></td>
+</tr>
+<tr>
+<td align="center">🎯<br><b>Five missions</b><br><sub>Trade, survive a warning, guide a rescue, answer the question that matters.</sub></td>
+<td align="center">🔌<br><b>Runs with no API key</b><br><sub>Fully deterministic and offline. Gemini is optional, for flavour text only.</sub></td>
+<td align="center">🧪<br><b>Tested end to end</b><br><sub>67 tests, plus an auto-player that finishes every mission over the real HTTP API.</sub></td>
+</tr>
+</table>
+
+---
+
+## 🎮 See it
+
+<div align="center">
+
+**First words:** point at something and the alien names it.<br>
+<img src="docs/first-words.png" alt="First words: pointing at objects to learn their names" width="90%">
+
+</div>
+
+| 🤝 The Trade | ⚠️ The Warning | 🧭 The Rescue |
+|:---:|:---:|:---:|
+| ![The Trade](docs/trade.png) | ![The Warning](docs/warning.png) | ![The Rescue](docs/rescue.png) |
+
+<div align="center">
+
+**The ending**, with a downloadable result card for your language.<br>
+<img src="docs/ending.png" alt="Ending screen and shareable result card" width="90%">
+
+</div>
+
+---
+
+## ▶ Play online
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdullah-alam-dev/first-contact)
+
+The repository includes a [`render.yaml`](render.yaml) blueprint. One click deploys your own copy on Render's free tier, with nothing to configure. Free instances sleep when idle, so the first load can take about a minute.
+
+---
+
+## 🚀 Quickstart
 
 ```bash
+git clone https://github.com/abdullah-alam-dev/first-contact.git
+cd first-contact
 pip install -r requirements.txt
 uvicorn app:app
-# open http://localhost:8000
 ```
 
-Python 3.11+. No API key, no database, no build step. Type a seed on the title screen to get a specific language (`?seed=42` works too); leave it blank for a new one.
+Then open **http://localhost:8000**.
 
-Optional: set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`) to have Gemini write the alien's opening dossier. Gemini writes **only** English flavour text *about* the alien. It never speaks for the alien and never produces a word of the invented language. Without a key, a deterministic local dossier is used.
+This needs Python 3.11+. There's no API key, no database and no build step.
 
-## How to play
+| Want to… | Do this |
+|---|---|
+| Play a specific language | Type a seed on the title screen, or open `http://localhost:8000/?seed=42` |
+| Get a brand-new language | Leave the seed blank |
+| Add AI-written flavour text | Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`) |
 
-- **Point.** Click anything in the scene. The alien names it. Point again and it describes it ("red stone"), then counts it ("three red stones"), then tells you something about it, acting out the verb.
-- **Listen.** Every alien word goes into your **phrasebook** the moment you hear it, as `???`. When context makes a meaning likely (a gesture, its skin flushing red) it becomes a *hunch* (`red?`). When it's unmistakable (you pointed at it, or you saw the same gesture twice) it is **confirmed**.
-- **Guess.** Click *guess* on any word and act out what you think it means. The alien nods (confirmed) or shakes its head and demonstrates the real meaning.
-- **Speak.** Click words in the phrasebook or the word bank to build a sentence, or type with Tab-autocomplete from the words you've discovered. If your word order is wrong, the alien understands you anyway, then repeats the sentence back the right way, like a parent would.
-- **↻ slower.** Ask it to repeat itself, syllable by syllable. It costs a little patience.
-- Go quiet and it takes the initiative: it points at something and teaches you.
+> **Gemini never speaks for the alien.** It only writes the English dossier *about* the alien. Every alien word comes from the local, deterministic language engine. Without a key, a local dossier is used instead.
 
-Translations fade in under the alien's words **only** for words you have actually learned, including old lines in the transcript, so you can watch your understanding of earlier conversations grow.
+---
 
-## The five missions
+## 🕹 How to play
+
+| Action | What happens |
+|---|---|
+| **👉 Point** | Click anything in the scene. The alien names it. Point again and it describes it (*"red stone"*), then counts it (*"three red stones"*), then acts out a verb with it. |
+| **👂 Listen** | Every word you hear goes into your **phrasebook** as `???`. Context such as a gesture or its skin flushing makes it a *hunch* (`red?`). When there's no doubt left, it's **confirmed**. |
+| **❓ Guess** | Click *guess* on any word and say what you think it means. The alien nods, or shakes its head and shows you the real meaning. |
+| **🗣 Speak** | Build sentences from the word bank, or type with Tab-autocomplete. Get the word order wrong and it still understands you, then says it back correctly, the way a parent would. |
+| **↻ Slower** | Ask it to repeat itself syllable by syllable. This costs a little of its patience. |
+| **🤫 Wait** | Go quiet and it takes the lead: it points at something and teaches you. |
+
+Translations appear **only for words you've actually learned**, including in older lines of the conversation. You can watch your understanding of earlier exchanges grow.
+
+### The five missions
 
 | # | Mission | What it tests |
-|---|---|---|
+|:-:|---|---|
 | 1 | **First Words** | Return its greeting, learn names by pointing, answer *"what is this?"* three times. |
-| 2 | **The Trade** | *Comprehension.* It asks for exact items ("two gold fruits"); you give exactly that from your satchel. Then *production*: ask for one of its treasures, in its language. |
-| 3 | **The Warning** | *Comprehension under pressure.* The ground shakes and it shouts a warning. The choices differ in exactly the features you must decode: negation, colour, verb, direction. |
+| 2 | **The Trade** | **Comprehension:** it asks for exact items (*"two gold fruits"*) and you hand them over from your satchel. **Production:** ask for one of its treasures, in its language. |
+| 3 | **The Warning** | **Comprehension under pressure.** The ground shakes and it shouts a warning. The answer choices differ in exactly what you must decode: negation, colour, verb, direction. |
 | 4 | **The Rescue** | Follow its directions down a canyon, then *give* directions in its language to guide it, blind, to its trapped child. |
-| 5 | **The Question** | It asks something that matters ("Will you remember us?"). Answer with a full sentence, in its words. Yes or no, but mean it. |
+| 5 | **The Question** | It asks something that matters (*"Will you remember us?"*). Answer in a full sentence, in its words. |
 
-**Endings** come from fluency (vocabulary, how accurately you speak, and whether you understood on the first try) and trust (the alien's feelings toward you):
-*Kinship* (it gives you a name in its tongue) · *The Envoy* · *Friends Without Words* · *Static*. Grades run S/A/B/C/D, and you can download a result card PNG.
+### Four endings
 
-## How the language engine works
+| Ending | How you get there |
+|---|---|
+| 🌌 **Kinship** | Fluent *and* trusted, and you said yes to its question. It gives you a name in its own language. |
+| 🏛 **The Envoy** | Fluent, but without that bond. |
+| 🤲 **Friends Without Words** | Trusted, but the language never fully came. |
+| 📡 **Static** | Neither. |
 
-`contact/language.py` is pure, deterministic Python. A seed gives you:
+Fluency combines confirmed vocabulary, words you used correctly, how accurately you speak, and first-try comprehension. It's graded **S / A / B / C / D**.
 
-1. **Phonology:** a random subset of 7–12 consonants and 3–7 vowels, syllable shapes (CV, CVC, V, CVV) with seeded weights, and allowed codas. Some languages come out soft and vowel-heavy (`ka paunau hauraut`); others are harsh (`khumithi xatat`).
-2. **Vocabulary:** 120 concepts (objects, actions, qualities, numbers 1–5, pronouns, directions, interjections, and question/negation/past/future particles), each given a unique form built from that phonology. Short words go to frequent categories. Forms are checked so that no word, and no plural form, collides with another.
-3. **Grammar:** word order (any of SVO/SOV/VSO/VOS/OVS/OSV), adjective and number placement (before or after the noun), plural morphology (suffix, prefix or reduplication of the first syllable), question particle position (start or end), and how negation, tense and direction cluster around the verb.
+---
 
-Meanings are structured objects: `Meaning(subj=NP("you"), verb="remember", obj=NP("we"), tense="future", q=True)`.
-`realize(meaning)` produces the alien sentence, and `parse(sentence)` recovers the meaning. **For every well-formed meaning, `parse(realize(m)) == m`.** The tests check this on 5,000 random sentences across ten seeds.
+## 🧬 How the language engine works
 
-The parser is also *lenient*: given a learner's sentence with the wrong word order or a missing subject, it works out the intent (personal pronouns are usually subjects, bare commands mean "you…") and returns the canonical correction, which the alien then says back to you.
+[`contact/language.py`](contact/language.py) is pure, deterministic Python. A seed produces:
 
-Seed 42, the **Shoumexaat** language (VSO, plural suffix `-tu`, question particle first):
+1. **Sounds:** 7–12 consonants and 3–7 vowels, weighted syllable shapes (CV, CVC, V, CVV) and allowed word endings. Some languages come out soft and vowel-heavy (`ka paunau hauraut`); others are harsh (`khumithi xatat`).
+2. **Vocabulary:** 120 concepts: objects, actions, qualities, numbers 1–5, pronouns, directions, interjections, and words for questions, negation and tense. Common words get the shortest forms. No two words, plural forms included, can collide.
+3. **Grammar:**
+   - word order: any of SVO, SOV, VSO, VOS, OVS, OSV
+   - adjectives and numbers placed before or after the noun
+   - plurals made by suffix, prefix or repeating the first syllable
+   - the question word placed at the start or the end
+   - how negation, tense and direction gather around the verb
+
+Meanings are structured objects:
+
+```python
+Meaning(subj=NP("you"), verb="remember", obj=NP("we"), tense="future", q=True)
+```
+
+`realize(meaning)` turns a meaning into an alien sentence, and `parse(sentence)` recovers the meaning. **For every well-formed meaning, `parse(realize(m)) == m`.** The tests check this on 5,000 random sentences across ten seeds.
+
+The parser also forgives learners. Given wrong word order or a missing subject, it works out what you meant and returns the corrected sentence, which the alien says back to you.
+
+### A taste: seed 42, the *Shoumexaat* language
+
+Word order is verb–subject–object, plurals add `-tu`, and questions start with a question word.
 
 | Alien | Meaning |
 |---|---|
@@ -74,58 +169,115 @@ Seed 42, the **Shoumexaat** language (VSO, plural suffix `-tu`, question particl
 | `maitsaat foue she loutse faamat` | You don't touch the blue crystal. |
 | `thoutet xaat tat` | The storm will come. |
 | `futa xit tat tsusaa` | The storm broke the ship. |
+| `louttui xit qut khaxoui` | We left home. |
 | `lout xi she` | You go left. |
 | `mat tsoufi she si` | Do you see the child? |
 | `mat tse xaat she qut` | Will you remember us? |
 | `tse xaat shut she` | I will remember you. |
 
-Seed 2026 renders the same last sentence as `au hauraut na khat`. Run `python -m tools.sample <seed>` to print any language.
+Seed 2026 says that last sentence as `au hauraut na khat`. To print any language, run `python -m tools.sample <seed>`.
 
-## The alien
+---
 
-`contact/alien.py`: each seed draws one of four personalities (the Luminous Wanderer, the Watcher at the Edge, the Keeper of Names, the Small Storm), with its own baseline trust, fear, curiosity and patience, and its own warmth and nervousness multipliers. Its emotions react to you. Being understood raises trust, gibberish costs patience, English costs more, and wrong answers in a crisis frighten it. An exhausted alien takes mistakes harder. In the browser its pupils dilate with fear, it crouches, its fronds flatten or flare, its skin warms toward gold as trust grows and greys out when its patience runs thin, and its voice (WebAudio, pitched per vowel) trembles when it's afraid.
+## 💓 The alien
 
-## Architecture
+[`contact/alien.py`](contact/alien.py): each seed draws one of four personalities: **the Luminous Wanderer**, **the Watcher at the Edge**, **the Keeper of Names** and **the Small Storm**. Each has its own baseline trust, fear, curiosity and patience, and its own temperament.
+
+How it reacts to you:
+- Being understood raises its trust.
+- Gibberish costs patience, and English costs more.
+- Wrong answers in a crisis frighten it.
+- When its patience is exhausted, it takes mistakes harder.
+
+How it shows its feelings in the browser:
+- Its pupils dilate with fear, and it crouches when afraid.
+- Its fronds flatten or flare.
+- Its skin warms toward gold as it trusts you and greys out as its patience runs thin.
+- Its voice, synthesised with WebAudio and pitched per vowel, trembles when it's scared.
+
+---
+
+## 🏗 Architecture
 
 ```
-app.py                 FastAPI: game lifecycle + action endpoints, JSON autosaves
-contact/language.py    phonology, lexicon, grammar, realize/parse, English glosses
-contact/alien.py       personality, emotions, narration, speech
-contact/phrasebook.py  discovery (heard → hunch → confirmed), guesses, grammar breakthroughs, journal
-contact/missions.py    the five missions
-contact/game.py        orchestrator: scene, actions, scoring, endings, replayable saves
-contact/lore.py        local dossier + optional Gemini flavour text
+app.py                 FastAPI: game lifecycle, action endpoints, JSON autosaves
+contact/
+  language.py          sounds, vocabulary, grammar, realize/parse, English glosses
+  alien.py             personality, emotions, narration, speech
+  phrasebook.py        discovery (heard → hunch → confirmed), guesses, grammar breakthroughs
+  missions.py          the five missions
+  game.py              scene, actions, scoring, endings, replayable saves
+  lore.py              local dossier + optional Gemini flavour text
 static/index.html      the whole frontend: HTML/CSS/vanilla JS, SVG alien, WebAudio voice
 tools/                 headless auto-player, live-server playthrough, language sampler
-tests/                 pytest suite
+tests/                 pytest suite (67 tests)
+render.yaml            one-click deploy blueprint for Render
 ```
 
-A save is just `{seed, actions}`. Loading replays the actions against the deterministic engine, so saves can never drift out of sync. Games survive a server restart.
+**Saves can't drift out of sync.** A save is just `{seed, actions}`. Loading replays the actions against the deterministic engine, and games survive a server restart.
 
-**API** (all JSON): `POST /api/new {seed?}` · `GET /api/game/{id}` · `POST /api/game/{id}/point {obj}` · `…/say {text}` · `…/guess {form, meaning}` · `…/repeat` · `…/idle` · `…/offer {items}` · `…/choose {index}` · `…/move {dir}` · `GET …/phrasebook` · `…/journal` · `…/save` · `…/lore` · `POST /api/load {save}`.
-Each action returns the alien's new lines (masked: you only see glosses for words you know), new discoveries, and the full state.
+---
 
-## Verifying it yourself
+## 🔌 API
+
+All endpoints use JSON. Each action returns:
+- the alien's new lines, with translations only for words the player knows
+- new discoveries
+- the full game state
+
+| Method | Endpoint | Body |
+|---|---|---|
+| `POST` | `/api/new` | `{seed?}` |
+| `POST` | `/api/load` | `{save}` |
+| `GET` | `/api/game/{id}` | |
+| `POST` | `/api/game/{id}/point` | `{obj}` |
+| `POST` | `/api/game/{id}/say` | `{text}` |
+| `POST` | `/api/game/{id}/guess` | `{form, meaning}` |
+| `POST` | `/api/game/{id}/repeat` · `/idle` | |
+| `POST` | `/api/game/{id}/offer` | `{items}` |
+| `POST` | `/api/game/{id}/choose` | `{index}` |
+| `POST` | `/api/game/{id}/move` | `{dir}` |
+| `GET` | `/api/game/{id}/phrasebook` · `/journal` · `/save` · `/lore` | |
+
+---
+
+## 🧪 Verify it yourself
 
 ```bash
-pytest                                        # the test suite
+pytest                                        # 67 tests
 python -m tools.autoplay 42 2026 --verbose    # a fair learner plays every mission headlessly
 python -m tools.autoplay 42 --skill 0.35      # ...or a careless one (watch the ending change)
 uvicorn app:app --port 8000 &
 python -m tools.api_playthrough 42 2026       # full games over HTTP, checked step by step
 ```
 
-The auto-player is a *fair learner*. It only decodes sentences whose words its phrasebook has revealed, and it only uses grammar once it has noticed the word order. On seeds 42, 2026 and 7 it confirms 10 words by its 8th action (about 72 seconds at a deliberately slow 9 s per action) and completes all five missions.
+The auto-player is a **fair learner**: it only understands words its phrasebook has revealed, and only uses grammar once it has worked out the word order.
 
-## Roadmap
+| Seed | Language | 10th word confirmed | First-try comprehension | Ending |
+|:-:|---|:-:|:-:|---|
+| 42 | Shoumexaat | action 8 | 7 / 10 | 🌌 Kinship, fluency 76 (B), trust 100 |
+| 2026 | Tiniyaa | action 8 | 7 / 10 | 🌌 Kinship, fluency 75 (B), trust 92 |
+| 7 | Mavooxook | action 8 | 5 / 9 | 🌌 Kinship, fluency 73 (B), trust 100 |
 
-- Recorded GIF and a short trailer.
-- Relative clauses and conjunctions ("the stone that you threw"), plus a second tense system with aspect.
-- Speech input: say the alien words aloud and match them against the phonology.
-- Dialects: two aliens from one seed whose languages share roots but differ in sound changes.
-- A "linguist mode" that shows the full grammar after the ending, so you can compare it with what you inferred.
-- Localised UI (the alien language is already language-neutral).
+A careless learner (35% care) lands on *The Envoy* or *Static*. In a sweep of 120 automated games (60 seeds, careful and careless), every game reached an ending.
 
-## License
+---
 
-MIT. See [LICENSE](LICENSE).
+## 🗺 Roadmap
+
+- [ ] Recorded gameplay GIF and a short trailer
+- [ ] Relative clauses and conjunctions (*"the stone that you threw"*)
+- [ ] Speech input: say alien words aloud and match them against the language's sounds
+- [ ] Dialects: two aliens whose languages share roots but differ in sound changes
+- [ ] Linguist mode: reveal the full grammar after the ending and compare it with what you worked out
+- [ ] Mobile layout
+
+---
+
+<div align="center">
+
+**MIT licensed.** See [LICENSE](LICENSE).
+
+*If the alien ever gives you a name in its language, keep it.* 🌌
+
+</div>
