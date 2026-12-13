@@ -4,14 +4,19 @@
 
 ### An alien is trying to talk to you. Learn its language.
 
-*A language that has never existed, generated fresh for every player.<br>No translator. No walkthrough. Just you, an alien, and the words between you.*
+**`mat tse xaat she qut`** — *"Will you remember us?"*<br>
+*That is a real sentence, in a real invented language, generated for one player. Yours will be different.*
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-67%20passing-2ea44f?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-2ea44f?logo=pytest&logoColor=white)](#-verify-it-yourself)
 [![No API key](https://img.shields.io/badge/API%20key-not%20required-8A2BE2)](#-quickstart)
 [![Vanilla JS](https://img.shields.io/badge/frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)](static/index.html)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+| 🗣️ 120-word languages | 🔀 6 word orders | ✅ 5,000-sentence round-trip | 🎯 5 missions | 🌌 4 endings |
+|:---:|:---:|:---:|:---:|:---:|
+| invented fresh per player | SVO · SOV · VSO · VOS · OVS · OSV | every one parses back exactly | First Words → The Question | fluency × trust |
 
 [**▶ Play online**](#-play-online) · [**Quickstart**](#-quickstart) · [**How to play**](#-how-to-play) · [**The language engine**](#-how-the-language-engine-works) · [**API**](#-api)
 
@@ -25,11 +30,11 @@
 
 ## ✨ What is this?
 
-An AI alien has landed. It is curious, emotional and desperate to communicate, but it speaks a language no human has ever heard. You learn it the way a child does: it **points at things and names them**, repeats itself when you're lost, **corrects your grammar**, gets frustrated, gets delighted.
+An AI alien has landed. It is curious, emotional and desperate to communicate, but it speaks a language **no human has ever heard, invented fresh for every player**. There is no translator and no dictionary. No walkthrough can help, because your alien's language didn't exist before you opened the game.
 
-Five missions depend on real communication. The last one is a question you must answer **in its language**. Your fluency and its trust in you decide how the story ends.
+You learn it the way a child does. It **points at things and names them**, repeats itself when you're lost, **corrects your grammar** like a parent, gets frustrated, gets delighted. Your phrasebook fills in only with words you have actually discovered.
 
-**Every seed is a different language**, with its own sounds, vocabulary, word order and grammar. A walkthrough can't help you.
+Five missions depend on real communication: a trade, a warning shouted as the ground shakes, a rescue in the dark. The last one is a question that matters, which you must answer **in its language**. Your fluency and its trust in you decide how the story ends.
 
 <table>
 <tr>
@@ -46,13 +51,22 @@ Five missions depend on real communication. The last one is a question you must 
 
 ---
 
-## 🎮 See it
+## ⏱ Your first 60 seconds
+
+> It raises a hand. **`shia.`**
+>
+> You point at a green crystal. It names it, slowly: **`faamat`** — *crystal*. The word lands in your phrasebook, confirmed.
+>
+> You point at the water. **`taakhaakhou.`** At the fire. **`khumithi.`**
+>
+> Then it looks at you and asks something: **`mat lie laa`** — *(question)? it? what?* At first these are hunches, not certainties. It is asking *you* what something is called.
+>
+> You answer with a word you learned ninety seconds ago. It understands. Its skin warms toward gold.
+
+That exchange is real gameplay from seed 42. On your seed, every word is different.
 
 <div align="center">
-
-**First words:** point at something and the alien names it.<br>
 <img src="docs/first-words.png" alt="First words: pointing at objects to learn their names" width="90%">
-
 </div>
 
 | 🤝 The Trade | ⚠️ The Warning | 🧭 The Rescue |
@@ -120,7 +134,7 @@ Translations appear **only for words you've actually learned**, including in old
 | 2 | **The Trade** | **Comprehension:** it asks for exact items (*"two gold fruits"*) and you hand them over from your satchel. **Production:** ask for one of its treasures, in its language. |
 | 3 | **The Warning** | **Comprehension under pressure.** The ground shakes and it shouts a warning. The answer choices differ in exactly what you must decode: negation, colour, verb, direction. |
 | 4 | **The Rescue** | Follow its directions down a canyon, then *give* directions in its language to guide it, blind, to its trapped child. |
-| 5 | **The Question** | It asks something that matters (*"Will you remember us?"*). Answer in a full sentence, in its words. |
+| 5 | **The Question** | It asks something that matters (*"Will you remember us?"*). Answer in a full sentence, in its words. Yes or no, but mean it. |
 
 ### Four endings
 
@@ -137,7 +151,7 @@ Fluency combines confirmed vocabulary, words you used correctly, how accurately 
 
 ## 🧬 How the language engine works
 
-[`contact/language.py`](contact/language.py) is pure, deterministic Python. A seed produces:
+This is not fake alien-speak. [`contact/language.py`](contact/language.py) is a real computational-linguistics engine in pure, deterministic Python. A seed produces:
 
 1. **Sounds:** 7–12 consonants and 3–7 vowels, weighted syllable shapes (CV, CVC, V, CVV) and allowed word endings. Some languages come out soft and vowel-heavy (`ka paunau hauraut`); others are harsh (`khumithi xatat`).
 2. **Vocabulary:** 120 concepts: objects, actions, qualities, numbers 1–5, pronouns, directions, interjections, and words for questions, negation and tense. Common words get the shortest forms. No two words, plural forms included, can collide.
