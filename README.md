@@ -2,36 +2,52 @@
 
 <a href="https://abdullah-alam-dev.github.io/first-contact/"><img src="docs/banner.svg" alt="FIRST CONTACT: an alien is trying to talk to you. Learn its language." width="100%"></a>
 
+# 👽 FIRST CONTACT
+
+### *No translator. No dictionary. No walkthrough.*
+### An alien is trying to talk to you — in a language that did not exist until you opened the game.
+
+> It raises a hand. **`shia.`**
+> You point at a green crystal. It names it, slowly: **`faamat`** — *crystal*.
+> Ninety seconds later, it asks *you* a question. And you answer. In its language.
+
 <br>
 
 <a href="https://abdullah-alam-dev.github.io/first-contact/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20PLAY%20NOW-in%20your%20browser%2C%20free-7fe3ff?style=for-the-badge&labelColor=0a1224" alt="Play now, in your browser, free" height="44"></a>
 
+### 👉 **[abdullah-alam-dev.github.io/first-contact](https://abdullah-alam-dev.github.io/first-contact/)**
+
 **No download. No sign-up. No API key.** &nbsp;·&nbsp; Works on phones &nbsp;·&nbsp; Playable with the keyboard alone
 
 [![CI and deploy](https://github.com/abdullah-alam-dev/first-contact/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/first-contact/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-88%20passing-2ea44f?logo=pytest&logoColor=white)](#-built-like-it-matters)
+[![Tests](https://img.shields.io/badge/tests-88%20passing-2ea44f?logo=pytest&logoColor=white)](#-the-proof)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Runs in the browser](https://img.shields.io/badge/runs%20in%20your%20browser-Pyodide-ffcf6b)](https://pyodide.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+| 🧬 **120** | 🔀 **6** | ✅ **5,000 / 5,000** | 🎯 **5** | 🌌 **4** | 🧪 **88** |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| words in every generated language | possible word orders (SVO → OSV) | generated sentences parse back exactly | missions, from greeting to goodbye | endings, earned by fluency and trust | automated tests, run by CI on every push |
+
+**[Why it's different](#-why-this-is-different)** · **[Eight languages](#-same-question-eight-different-languages)** · **[First 60 seconds](#-your-first-60-seconds)** · **[Missions](#-five-missions-four-endings-one-question)** · **[How it works](#-how-it-works)** · **[The proof](#-the-proof)** · **[Quickstart](#-quickstart)** · **[Architecture](#-architecture)** · **[Limitations](#-honest-limitations)** · **[Roadmap](#-whats-next)**
 
 </div>
 
 <br>
 
-> ### *No translator. No dictionary. No walkthrough.*
-> An alien has landed, and it is desperate to talk to you. It speaks a language that **did not exist until you opened the game**: its own sounds, its own words, its own grammar, generated for you alone. Learn it the way a child would, by pointing, listening and guessing, then use it to trade, to survive, to save a life, and to answer the one question that matters.
-
 <div align="center">
 
 <a href="https://abdullah-alam-dev.github.io/first-contact/"><img src="docs/first-contact.gif" alt="Real gameplay, seed 42: first words, a guess landing, the trade, the warning, the ending card" width="92%"></a>
 
-<sub>Real gameplay, not a mock-up: a seed-42 game recorded straight from the browser.</sub>
+<sub>Real gameplay, not a mock-up: a seed-42 game recorded straight from the browser. Click it to play your own.</sub>
 
 </div>
 
 ---
 
 ## 🤯 Why this is different
+
+Most "alien language" games hand you a cipher: English wearing a costume. FIRST CONTACT generates the language itself — then makes you *live* in it.
 
 <table>
 <tr>
@@ -58,6 +74,8 @@ The live site has **no server at all**. The same Python engine that powers the F
 </td>
 </tr>
 </table>
+
+You learn it the way a child would — by pointing, listening and guessing — then use it to trade, to survive, to save a life, and to answer the one question that matters.
 
 ---
 
@@ -118,7 +136,37 @@ Your **fluency** and its **trust** decide the ending: 🌌 **Kinship** (it gives
 
 ---
 
-## 🛠 Built like it matters
+## 🔭 How it works
+
+```mermaid
+flowchart LR
+    SEED["🌱 A seed<br/>(yours, or one nobody has met)"] --> LANG["🧬 Language engine<br/>sounds · 120 words · grammar"]
+    SEED --> ALIEN["👽 The alien<br/>personality · 5 emotions · voice"]
+    LANG --> TALK["🗣️ Real conversation<br/>realize ⇄ parse, with corrections"]
+    ALIEN --> TALK
+    TALK --> BOOK["📖 Your phrasebook<br/>heard → hunch → confirmed"]
+    BOOK --> MISSIONS["🎯 Five missions<br/>trade · warning · rescue · question"]
+    MISSIONS --> END["🌌 Four endings<br/>fluency + trust decide"]
+    SAVE["💾 Save = {seed, actions}<br/>replayed, never out of sync"] -.-> TALK
+```
+
+**The language is real, and it is structured.** Meanings are objects, not strings:
+
+```python
+Meaning(subj=NP("you"), verb="remember", obj=NP("we"), tense="future", q=True)
+```
+
+`realize(meaning)` turns a meaning into an alien sentence; `parse(sentence)` recovers it. For every well-formed meaning, **`parse(realize(m)) == m`** — checked on 5,000 random sentences across ten seeds. The parser also forgives learners: given the wrong word order or a missing subject, it works out what you meant and returns the corrected sentence, which the alien says back to you.
+
+**The alien never speaks English.** Its English presence is only narration of what you *see* it do — gestures, skin colour, posture — the same context a child gets from a parent. Translations appear only for words you have actually learned, even in old lines of the transcript, so you can watch your own understanding grow.
+
+**Everything is deterministic.** The same seed always gives the same language and the same alien, and a save is only `{seed, actions}` replayed against the engine — so saves can't drift out of sync, and any game can be reproduced exactly.
+
+---
+
+## 📊 The proof
+
+Claims are cheap. Here is what was actually measured — and, in [Honest limitations](#-honest-limitations), what was not.
 
 <div align="center">
 
@@ -128,13 +176,51 @@ Your **fluency** and its **trust** decide the ending: 🌌 **Kinship** (it gives
 
 </div>
 
-- **A fair auto-player** learns each language from scratch, using only words its phrasebook has revealed, and plays every mission. On seeds 42, 2026 and 7 it confirms its 10th word on its 8th action and reaches the **Kinship** ending.
-- **Real browser playthroughs:** full games in Chrome on desktop, at 375 px and 320 px with every move a real tap, and with the keyboard alone, with no mouse at all. Each one fails on any console, page or network error.
-- **Deterministic everything:** the same seed always gives the same language and the same alien, and a save is only `{seed, actions}` replayed against the engine, so saves can't drift out of sync.
+| What was checked | How | Result |
+|---|---|---|
+| Language round-trip | 5,000 random generated sentences across ten seeds, `parse(realize(m)) == m` | **5,000 / 5,000 exact** |
+| A learner can actually learn it | A *fair* auto-player that only uses words its phrasebook has revealed, playing every mission | Confirms its 10th word on its 8th action; reaches **Kinship** on seeds 42, 2026 and 7 |
+| Games always end | Sweep of 120 automated games (60 seeds, careful and careless learners) | **120 / 120 reached an ending** |
+| Care matters | The same auto-player at 35% care | Lands on *The Envoy* or *Static* — the ending really does move |
+| The live site, for real | Full games in Chrome: desktop, 375 px and 320 px with every move a real tap, and keyboard alone with no mouse | **0 console, page or network errors** (each run fails on any) |
+| Accessibility | axe-core on the intro, a mission screen (desktop and 375 px) and the ending card | **0 WCAG 2.2 A/AA violations** |
+
+| Seed | Language | 10th word confirmed | First-try comprehension | Ending (fair auto-player) |
+|:-:|---|:-:|:-:|---|
+| 42 | Shoumexaat | action 8 | 7 / 10 | 🌌 Kinship, fluency 76 (B), trust 100 |
+| 2026 | Tiniyaa | action 8 | 7 / 10 | 🌌 Kinship, fluency 75 (B), trust 92 |
+| 7 | Mavooxook | action 8 | 5 / 9 | 🌌 Kinship, fluency 73 (B), trust 100 |
+
+**Honest takeaways:** the round-trip guarantee is exact, but it is a guarantee about *this* grammar — 120 concepts, numbers 1–5, no relative clauses yet (see the roadmap). The auto-player proves the game is learnable and completable, not that it is easy for every human; first-try comprehension of 5–7 out of 10 is the game working as intended, not a flawless score. And the accessibility result comes with the caveats below.
+
+<details>
+<summary><b>🧪 Verify every claim on this page yourself</b></summary>
+
+<br>
+
+```bash
+pytest                                        # 88 tests
+python -m tools.autoplay 42 2026 --verbose    # a fair learner plays every mission headlessly
+python -m tools.autoplay 42 --skill 0.35      # ...or a careless one (watch the ending change)
+uvicorn app:app --port 8000 &
+python -m tools.api_playthrough 42 2026       # full games over HTTP, checked step by step
+
+pip install playwright axe-playwright-python pillow
+python -m tools.live_playthrough https://abdullah-alam-dev.github.io/first-contact/            # live site, desktop
+python -m tools.live_playthrough http://127.0.0.1:8000/ --width 320 --height 568              # small phone
+python -m tools.live_playthrough http://127.0.0.1:8000/ --keyboard                            # no mouse
+python -m tools.ui_audit http://127.0.0.1:8000/       # axe-core, reduced motion, blocked-CDN recovery
+```
+
+</details>
 
 ---
 
-## 🚀 Run it yourself
+## 🚀 Quickstart
+
+**Just play:** **[abdullah-alam-dev.github.io/first-contact](https://abdullah-alam-dev.github.io/first-contact/)** — no install, no key, no server. Open `?seed=42` to meet the alien from this page.
+
+**Run it yourself** (Python 3.11+; no API key, no database, no build step):
 
 ```bash
 git clone https://github.com/abdullah-alam-dev/first-contact.git
@@ -143,16 +229,57 @@ pip install -r requirements.txt
 uvicorn app:app          # open http://localhost:8000
 ```
 
-Python 3.11+. No API key, no database, no build step. Open `?seed=42` to meet the alien from this page.
-
 Optional: set `GEMINI_API_KEY` (and `GEMINI_MODEL`, default `gemini-2.5-flash`) to have Gemini write the alien's opening dossier. **Gemini never speaks for the alien**: it only writes English flavour text about it, and every alien word comes from the local engine.
+
+<details>
+<summary><b>🌐 Build the no-server static site</b></summary>
+
+<br>
+
+```bash
+python -m tools.build_static dist        # build the static site
+python -m http.server -d dist 8765       # preview it at http://localhost:8765
+```
+
+On every push to `master`, [GitHub Actions](.github/workflows/ci.yml) runs the tests, builds the site with `tools/build_static.py` and publishes it to the `gh-pages` branch.
+
+</details>
 
 ---
 
-## 🔭 Under the hood
+## 🏗 Architecture
+
+One engine, two runtimes. Every game route lives in a framework-free router; the FastAPI server and the browser build both call it, so the website and the server run **identical code**.
+
+```mermaid
+flowchart LR
+    UI["🖥️ static/index.html<br/>vanilla JS · SVG alien · WebAudio voice"] -->|"fetch (server)"| APP["app.py<br/>FastAPI adapter"]
+    UI -->|"web.handle() in Pyodide<br/>(live site, no server)"| WEB["web.py<br/>browser router"]
+    APP --> API["contact/api.py<br/>framework-free router"]
+    WEB --> API
+    API --> ENGINE["contact/<br/>language · alien · phrasebook<br/>missions · game · lore · storage"]
+```
+
+```
+app.py                 FastAPI: adapts the router to HTTP, bounded JSON autosaves
+web.py                 browser router for the static build (runs in Pyodide, saves to localStorage)
+contact/
+  api.py               framework-free API router shared by app.py and web.py
+  language.py          sounds, vocabulary, grammar, realize/parse, English glosses
+  alien.py             personality, emotions, narration, speech
+  phrasebook.py        discovery (heard → hunch → confirmed), guesses, grammar breakthroughs
+  missions.py          the five missions
+  game.py              scene, actions, scoring, endings, replayable saves
+  lore.py              local dossier + optional Gemini flavour text
+  storage.py           bounded save storage for the server (TTL + cap, never evicts an active game)
+static/index.html      the whole frontend: HTML/CSS/vanilla JS, SVG alien, WebAudio voice
+tools/                 auto-player, HTTP and browser playthroughs, UI audit, GIF recorder, static build
+tests/                 pytest suite (88 tests)
+.github/workflows/     CI: test, build, deploy to gh-pages on every push to master
+```
 
 <details>
-<summary><b>🧬 How the language engine works</b></summary>
+<summary><b>🧬 How the language engine works, in detail</b></summary>
 
 <br>
 
@@ -161,14 +288,6 @@ Optional: set `GEMINI_API_KEY` (and `GEMINI_MODEL`, default `gemini-2.5-flash`) 
 1. **Sounds:** 7–12 consonants and 3–7 vowels, weighted syllable shapes (CV, CVC, V, CVV) and allowed word endings. Some languages come out soft and vowel-heavy (`ka paunau hauraut`); others are harsh (`khumithi xatat`).
 2. **Vocabulary:** 120 concepts: objects, actions, qualities, numbers 1–5, pronouns, directions, interjections, and words for questions, negation and tense. Common words get the shortest forms. No two words, plural forms included, can collide.
 3. **Grammar:** any of SVO, SOV, VSO, VOS, OVS or OSV; adjectives and numbers before or after the noun; plurals by suffix, prefix or repeating the first syllable; the question word at the start or the end; negation, tense and direction gathered around the verb.
-
-Meanings are structured objects:
-
-```python
-Meaning(subj=NP("you"), verb="remember", obj=NP("we"), tense="future", q=True)
-```
-
-`realize(meaning)` turns a meaning into an alien sentence and `parse(sentence)` recovers it: **for every well-formed meaning, `parse(realize(m)) == m`**, checked on 5,000 random sentences across ten seeds. The parser also forgives learners: given the wrong word order or a missing subject, it works out what you meant and returns the corrected sentence, which the alien says back to you.
 
 **Seed 42, *Shoumexaat*** (verb–subject–object, plural `-tu`, question word first):
 
@@ -196,7 +315,7 @@ Each seed draws one of four personalities: **the Luminous Wanderer**, **the Watc
 - Its pupils dilate with fear and it crouches; its fronds flatten or flare; its skin warms toward gold as it trusts you and greys out as its patience runs thin.
 - Its voice is synthesised with WebAudio, pitched per vowel, and trembles when it is scared.
 
-**How to play:** 👉 **point** at anything and it names it · 👂 every word you hear goes into your **phrasebook** as `???`, then *hunch*, then **confirmed** · ❓ **guess** what a word means and it nods or shows you · 🗣 **speak** by clicking words or typing with Tab-autocomplete · ↻ ask it to repeat **slower** · 🤫 go quiet and it takes the lead. Translations appear only for words you've actually learned, even in old lines of the transcript, so you can watch your understanding grow.
+**How to play:** 👉 **point** at anything and it names it · 👂 every word you hear goes into your **phrasebook** as `???`, then *hunch*, then **confirmed** · ❓ **guess** what a word means and it nods or shows you · 🗣 **speak** by clicking words or typing with Tab-autocomplete · ↻ ask it to repeat **slower** · 🤫 go quiet and it takes the lead.
 
 </details>
 
@@ -210,10 +329,7 @@ Each seed draws one of four personalities: **the Luminous Wanderer**, **the Watc
 - The first visit downloads Pyodide (over 10 MB) and shows each stage: downloading the engine, starting Python, loading the language, ready. After that the browser caches it. If the CDN is unreachable, the page says so and offers **Retry**; if the download only stalls, it says so after 45 s and offers Retry.
 - On every push to `master`, [GitHub Actions](.github/workflows/ci.yml) runs the tests, builds the site with `tools/build_static.py` and publishes it to the `gh-pages` branch.
 
-```bash
-python -m tools.build_static dist        # build the static site
-python -m http.server -d dist 8765       # preview it at http://localhost:8765
-```
+**Server storage is bounded:** at most 200 games in memory (least recently used out first; an evicted game is rebuilt from its save), and saves on disk are deleted after 7 days untouched or oldest first beyond 5,000. A game touched in the last 30 minutes is never evicted.
 
 </details>
 
@@ -231,34 +347,12 @@ python -m http.server -d dist 8765       # preview it at http://localhost:8765
 - **Screen readers:** scene objects are named buttons, the alien's lines are a live region, the transcript is a log, the notes are tabs. axe-core reports 0 WCAG 2.2 A/AA violations on the intro, a mission screen (desktop and 375 px) and the ending card.
 - **Reduced motion:** with `prefers-reduced-motion`, the starfield is still and no looping animation runs.
 
-Honest limits: axe could not decide contrast for text drawn over gradients or the starfield, so that text was checked by eye; and the game was played by an automated player through real browser input, not by people using assistive technology.
-
 </details>
 
 <details>
-<summary><b>🏗 Architecture and API</b></summary>
+<summary><b>🔌 API</b></summary>
 
 <br>
-
-```
-app.py                 FastAPI: adapts the router to HTTP, bounded JSON autosaves
-web.py                 browser router for the static build (runs in Pyodide, saves to localStorage)
-contact/
-  api.py               framework-free API router shared by app.py and web.py
-  language.py          sounds, vocabulary, grammar, realize/parse, English glosses
-  alien.py             personality, emotions, narration, speech
-  phrasebook.py        discovery (heard → hunch → confirmed), guesses, grammar breakthroughs
-  missions.py          the five missions
-  game.py              scene, actions, scoring, endings, replayable saves
-  lore.py              local dossier + optional Gemini flavour text
-  storage.py           bounded save storage for the server (TTL + cap, never evicts an active game)
-static/index.html      the whole frontend: HTML/CSS/vanilla JS, SVG alien, WebAudio voice
-tools/                 auto-player, HTTP and browser playthroughs, UI audit, GIF recorder, static build
-tests/                 pytest suite (88 tests)
-.github/workflows/     CI: test, build, deploy to gh-pages on every push to master
-```
-
-**Server storage is bounded:** at most 200 games in memory (least recently used out first; an evicted game is rebuilt from its save), and saves on disk are deleted after 7 days untouched or oldest first beyond 5,000. A game touched in the last 30 minutes is never evicted.
 
 | Method | Endpoint | Body |
 |---|---|---|
@@ -273,51 +367,15 @@ Each action returns the alien's new lines (translated only where the player know
 
 </details>
 
-<details>
-<summary><b>✨ Gemini: what is verified, and how</b></summary>
+---
 
-<br>
+## 🔎 Honest limitations
 
-No Gemini API key was available while building this, so:
-
-| Part | Verified against |
-|---|---|
-| Game fully playable with no key; no network call at all without one | Real runs (every test and playthrough runs keyless) |
-| Request format: URL, model override, key in the `x-goog-api-key` header (never the URL), prompt forbids alien words | A local fake Gemini server, over real HTTP (`tests/test_gemini.py`) |
-| Response parsing and clean-up (markdown stripped, 700-character cap) | The fake server returning a response in Gemini's documented `generateContent` format (hand-written fixture, not recorded from Google) |
-| Timeout, HTTP 429/500, safety-blocked, empty and malformed replies all fall back to the local dossier | The fake server misbehaving; the timeout is a real socket timeout |
-| Google's real service | **Not verified.** Set `GEMINI_API_KEY` and start a new game; the dossier's `source` is `gemini` when it works |
-
-</details>
-
-<details>
-<summary><b>🧪 Verify every claim on this page</b></summary>
-
-<br>
-
-```bash
-pytest                                        # 88 tests
-python -m tools.autoplay 42 2026 --verbose    # a fair learner plays every mission headlessly
-python -m tools.autoplay 42 --skill 0.35      # ...or a careless one (watch the ending change)
-uvicorn app:app --port 8000 &
-python -m tools.api_playthrough 42 2026       # full games over HTTP, checked step by step
-
-pip install playwright axe-playwright-python pillow
-python -m tools.live_playthrough https://abdullah-alam-dev.github.io/first-contact/            # live site, desktop
-python -m tools.live_playthrough http://127.0.0.1:8000/ --width 320 --height 568              # small phone
-python -m tools.live_playthrough http://127.0.0.1:8000/ --keyboard                            # no mouse
-python -m tools.ui_audit http://127.0.0.1:8000/       # axe-core, reduced motion, blocked-CDN recovery
-```
-
-| Seed | Language | 10th word confirmed | First-try comprehension | Ending |
-|:-:|---|:-:|:-:|---|
-| 42 | Shoumexaat | action 8 | 7 / 10 | 🌌 Kinship, fluency 76 (B), trust 100 |
-| 2026 | Tiniyaa | action 8 | 7 / 10 | 🌌 Kinship, fluency 75 (B), trust 92 |
-| 7 | Mavooxook | action 8 | 5 / 9 | 🌌 Kinship, fluency 73 (B), trust 100 |
-
-A careless learner (35% care) lands on *The Envoy* or *Static*. In a sweep of 120 automated games (60 seeds, careful and careless), every game reached an ending.
-
-</details>
+- **First load is heavy.** The live site downloads Pyodide (over 10 MB) on the first visit, then the browser caches it. If the CDN is unreachable or stalls, the page says so and offers Retry — but it cannot conjure the engine offline on a first visit.
+- **The language is a world, not a universe.** 120 concepts, numbers 1–5, one clause at a time: no relative clauses or conjunctions yet, so *"the stone that you threw"* is beyond it for now. That constraint is also what makes it learnable in one sitting.
+- **Gemini's real service is unverified.** No Gemini API key was available while building this. The request format, response parsing, timeout and 429/500/safety-block fallbacks are verified against a local fake Gemini server over real HTTP; Google's live service is **not** verified. The game is fully playable with no key, and no network call is made without one.
+- **Accessibility has edges.** axe-core could not decide contrast for text drawn over gradients or the starfield, so that text was checked by eye. The game was played by an automated player through real browser input, not by people using assistive technology.
+- **Proof has a shape.** The 5,000/5,000 round-trip and the 120/120 auto-player sweep prove the engine is exact and the game is completable. They do not prove every human will find every seed equally gentle — some languages are harsher, and that is part of the encounter.
 
 ---
 
@@ -331,12 +389,18 @@ A careless learner (35% care) lands on *The Envoy* or *Static*. In a sweep of 12
 
 ---
 
+## 📄 License
+
+MIT — see [LICENSE](LICENSE). Take the engine, generate your own first contact.
+
+---
+
 <div align="center">
 
 ### [▶ Meet your alien](https://abdullah-alam-dev.github.io/first-contact/)
 
-*If it ever gives you a name in its language, keep it.* 🌌
+*Somewhere in the seed space there is a language nobody has ever spoken, waiting for its first conversation. It might as well be with you.*
 
-<sub>MIT licensed · see <a href="LICENSE">LICENSE</a></sub>
+*If it ever gives you a name in its language, keep it.* 🌌
 
 </div>
