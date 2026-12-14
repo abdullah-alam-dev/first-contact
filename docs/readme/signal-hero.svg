@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Animated alien signal: waves emanate from a glowing eye while seed-42 alien words morph — shia, faamat, khumithi, mat lie laa — above the tagline No translator. No dictionary. No walkthrough.">
+<title>Animated alien signal: waves emanate from a glowing eye while seed-42 alien words morph — shia, faamat, khumithi, mat lie laa — above the tagline No translator. No dictionary. No walkthrough.</title>
+<desc>Signal rings and arcs pulse outward over a twinkling starfield as alien words crossfade and the three tagline phrases light up in turn.</desc>
+<defs>
+<radialGradient id="bg" cx="50%" cy="0%" r="110%"><stop offset="0" stop-color="#1b2a52"/><stop offset=".48" stop-color="#0a1224"/><stop offset="1" stop-color="#03050b"/></radialGradient>
+<radialGradient id="nebC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".30"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nebP" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c86bff" stop-opacity=".30"/><stop offset="1" stop-color="#c86bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd0f6"/><stop offset=".45" stop-color="#ff7ae8"/><stop offset="1" stop-color="#6a1f63"/></radialGradient>
+<linearGradient id="line" x1="0" x2="1"><stop offset="0" stop-color="#7fe3ff" stop-opacity="0"/><stop offset=".5" stop-color="#7fe3ff"/><stop offset="1" stop-color="#ff7ae8" stop-opacity="0"/></linearGradient>
+<linearGradient id="goldline" x1="0" x2="1"><stop offset="0" stop-color="#7fe3ff"/><stop offset=".55" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff7ae8"/></linearGradient>
+</defs>
+<style>
+.tw{animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:1}}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.drift2{animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.floaty{animation:floaty 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+.pulse{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.dashmove{animation:dashmove 2.6s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.word{opacity:0;animation:wordcycle 12s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wordcycle{0%{opacity:0;transform:translateY(10px) scale(.94);letter-spacing:2px}4%{opacity:1;transform:translateY(0) scale(1)}20%{opacity:1}25%,100%{opacity:0;transform:translateY(-10px) scale(1.04)}}
+.phrase{animation:phraseglow 6s ease-in-out infinite}
+@keyframes phraseglow{0%,100%{opacity:.45}18%,42%{opacity:1}}
+.arc{animation:arcfade 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes arcfade{0%{opacity:.9;transform:scale(.82)}70%{opacity:.25}100%{opacity:0;transform:scale(1.18)}}
+</style>
+<rect x="1" y="1" width="1198" height="298" rx="24" fill="url(#bg)" stroke="#26365f" stroke-width="1.5"/>
+<ellipse class="drift" cx="264" cy="54" rx="330" ry="120" fill="url(#nebC)"/>
+<ellipse class="drift2" cx="984" cy="255" rx="340" ry="130" fill="url(#nebP)"/>
+<circle class="tw" cx="762" cy="21" r="1.2" fill="#bff3ff" style="animation-delay:0.89s;animation-duration:3.97s"/>
+<circle class="tw" cx="806" cy="257" r="0.8" fill="#9fe9ff" style="animation-delay:1.69s;animation-duration:2.27s"/>
+<circle class="tw" cx="272" cy="151" r="0.8" fill="#9fe9ff" style="animation-delay:0.80s;animation-duration:3.76s"/>
+<circle class="tw" cx="652" cy="74" r="1.9" fill="#ffd0f6" style="animation-delay:3.24s;animation-duration:2.22s"/>
+<path class="tw" d="M652 67 L654 72 L659 74 L654 76 L652 81 L651 76 L645 74 L651 72 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:3.24s;animation-duration:2.22s"/>
+<circle class="tw" cx="956" cy="204" r="1.2" fill="#ffd0f6" style="animation-delay:0.62s;animation-duration:4.50s"/>
+<circle class="tw" cx="410" cy="39" r="0.8" fill="#ffd0f6" style="animation-delay:3.39s;animation-duration:3.65s"/>
+<circle class="tw" cx="957" cy="212" r="1.9" fill="#ffffff" style="animation-delay:3.89s;animation-duration:3.11s"/>
+<path class="tw" d="M957 205 L959 211 L964 212 L959 214 L957 219 L956 214 L950 212 L956 211 Z" fill="#ffffff" opacity=".55" style="animation-delay:3.89s;animation-duration:3.11s"/>
+<circle class="tw" cx="661" cy="240" r="1.9" fill="#ffd0f6" style="animation-delay:2.31s;animation-duration:3.89s"/>
+<path class="tw" d="M661 233 L662 238 L668 240 L662 241 L661 247 L659 241 L654 240 L659 238 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:2.31s;animation-duration:3.89s"/>
+<circle class="tw" cx="71" cy="76" r="1.2" fill="#ffffff" style="animation-delay:3.42s;animation-duration:4.28s"/>
+<circle class="tw" cx="460" cy="137" r="1.2" fill="#bff3ff" style="animation-delay:1.48s;animation-duration:2.70s"/>
+<circle class="tw" cx="329" cy="269" r="2.4" fill="#ffffff" style="animation-delay:2.44s;animation-duration:2.61s"/>
+<path class="tw" d="M329 262 L330 267 L336 269 L330 270 L329 276 L327 270 L322 269 L327 267 Z" fill="#ffffff" opacity=".55" style="animation-delay:2.44s;animation-duration:2.61s"/>
+<circle class="tw" cx="867" cy="58" r="1.5" fill="#ffd0f6" style="animation-delay:3.96s;animation-duration:3.74s"/>
+<circle class="tw" cx="666" cy="200" r="0.8" fill="#bff3ff" style="animation-delay:3.29s;animation-duration:4.13s"/>
+<circle class="tw" cx="485" cy="32" r="1.9" fill="#ffd0f6" style="animation-delay:0.85s;animation-duration:3.40s"/>
+<path class="tw" d="M485 25 L487 30 L492 32 L487 34 L485 39 L483 34 L478 32 L483 30 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:0.85s;animation-duration:3.40s"/>
+<circle class="tw" cx="1048" cy="189" r="1" fill="#ffd0f6" style="animation-delay:0.56s;animation-duration:3.99s"/>
+<circle class="tw" cx="645" cy="217" r="1.5" fill="#9fe9ff" style="animation-delay:1.60s;animation-duration:2.73s"/>
+<circle class="tw" cx="1179" cy="153" r="0.8" fill="#ffffff" style="animation-delay:3.44s;animation-duration:2.57s"/>
+<circle class="tw" cx="204" cy="199" r="1.9" fill="#ffffff" style="animation-delay:1.54s;animation-duration:3.63s"/>
+<path class="tw" d="M204 192 L206 197 L211 199 L206 201 L204 206 L203 201 L197 199 L203 197 Z" fill="#ffffff" opacity=".55" style="animation-delay:1.54s;animation-duration:3.63s"/>
+<circle class="tw" cx="563" cy="82" r="1.9" fill="#ffffff" style="animation-delay:2.72s;animation-duration:2.47s"/>
+<path class="tw" d="M563 75 L564 81 L570 82 L564 84 L563 89 L561 84 L556 82 L561 81 Z" fill="#ffffff" opacity=".55" style="animation-delay:2.72s;animation-duration:2.47s"/>
+<circle class="tw" cx="1048" cy="218" r="2.4" fill="#ffd0f6" style="animation-delay:0.45s;animation-duration:3.24s"/>
+<path class="tw" d="M1048 211 L1049 217 L1055 218 L1049 220 L1048 225 L1046 220 L1041 218 L1046 217 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:0.45s;animation-duration:3.24s"/>
+<circle class="tw" cx="546" cy="273" r="2.4" fill="#ffd0f6" style="animation-delay:3.89s;animation-duration:4.03s"/>
+<path class="tw" d="M546 266 L548 272 L553 273 L548 275 L546 280 L545 275 L539 273 L545 272 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:3.89s;animation-duration:4.03s"/>
+<circle class="tw" cx="609" cy="43" r="2.4" fill="#ffd0f6" style="animation-delay:3.37s;animation-duration:3.42s"/>
+<path class="tw" d="M609 36 L611 41 L616 43 L611 45 L609 50 L607 45 L602 43 L607 41 Z" fill="#ffd0f6" opacity=".55" style="animation-delay:3.37s;animation-duration:3.42s"/>
+<circle class="tw" cx="250" cy="116" r="1" fill="#9fe9ff" style="animation-delay:3.81s;animation-duration:4.41s"/>
+<circle class="tw" cx="1087" cy="177" r="1.5" fill="#ffffff" style="animation-delay:0.45s;animation-duration:3.07s"/>
+<circle class="tw" cx="1165" cy="233" r="1" fill="#ffffff" style="animation-delay:0.96s;animation-duration:3.56s"/>
+<circle class="tw" cx="110" cy="213" r="0.8" fill="#9fe9ff" style="animation-delay:3.06s;animation-duration:2.51s"/>
+<circle class="tw" cx="571" cy="164" r="1.2" fill="#9fe9ff" style="animation-delay:3.49s;animation-duration:3.22s"/>
+<circle class="tw" cx="265" cy="161" r="2.4" fill="#bff3ff" style="animation-delay:2.85s;animation-duration:3.16s"/>
+<path class="tw" d="M265 154 L266 159 L272 161 L266 162 L265 168 L263 162 L258 161 L263 159 Z" fill="#bff3ff" opacity=".55" style="animation-delay:2.85s;animation-duration:3.16s"/>
+<circle class="tw" cx="800" cy="116" r="1.9" fill="#ffcf6b" style="animation-delay:0.48s;animation-duration:2.74s"/>
+<path class="tw" d="M800 109 L801 114 L807 116 L801 117 L800 123 L798 117 L793 116 L798 114 Z" fill="#ffcf6b" opacity=".55" style="animation-delay:0.48s;animation-duration:2.74s"/>
+<circle class="tw" cx="412" cy="174" r="1" fill="#9fe9ff" style="animation-delay:0.88s;animation-duration:2.37s"/>
+<circle class="tw" cx="753" cy="76" r="0.8" fill="#ffd0f6" style="animation-delay:0.28s;animation-duration:2.77s"/>
+<circle class="tw" cx="797" cy="72" r="1" fill="#9fe9ff" style="animation-delay:2.30s;animation-duration:2.78s"/>
+<circle class="tw" cx="569" cy="125" r="0.8" fill="#ffffff" style="animation-delay:2.64s;animation-duration:3.05s"/>
+<circle class="tw" cx="497" cy="249" r="0.8" fill="#ffffff" style="animation-delay:0.24s;animation-duration:3.95s"/>
+<circle class="tw" cx="950" cy="44" r="1" fill="#bff3ff" style="animation-delay:2.15s;animation-duration:2.54s"/>
+<circle class="tw" cx="232" cy="140" r="0.8" fill="#ffcf6b" style="animation-delay:3.23s;animation-duration:4.25s"/>
+<circle class="tw" cx="132" cy="191" r="1.9" fill="#ffffff" style="animation-delay:3.88s;animation-duration:4.42s"/>
+<path class="tw" d="M132 184 L134 190 L139 191 L134 193 L132 198 L130 193 L125 191 L130 190 Z" fill="#ffffff" opacity=".55" style="animation-delay:3.88s;animation-duration:4.42s"/>
+<circle class="tw" cx="1006" cy="59" r="1.5" fill="#ffcf6b" style="animation-delay:0.85s;animation-duration:3.16s"/>
+<circle class="tw" cx="86" cy="117" r="1.5" fill="#ffd0f6" style="animation-delay:3.71s;animation-duration:4.08s"/>
+<circle class="tw" cx="350" cy="203" r="2.4" fill="#9fe9ff" style="animation-delay:2.65s;animation-duration:3.37s"/>
+<path class="tw" d="M350 196 L352 202 L357 203 L352 205 L350 210 L348 205 L343 203 L348 202 Z" fill="#9fe9ff" opacity=".55" style="animation-delay:2.65s;animation-duration:3.37s"/>
+<circle class="tw" cx="239" cy="73" r="0.8" fill="#9fe9ff" style="animation-delay:2.94s;animation-duration:2.35s"/>
+<circle class="tw" cx="383" cy="28" r="1.5" fill="#9fe9ff" style="animation-delay:3.68s;animation-duration:3.47s"/>
+<circle class="tw" cx="84" cy="152" r="1" fill="#ffffff" style="animation-delay:2.38s;animation-duration:3.82s"/>
+<circle class="tw" cx="292" cy="47" r="1.9" fill="#bff3ff" style="animation-delay:2.32s;animation-duration:2.30s"/>
+<path class="tw" d="M292 40 L293 45 L299 47 L293 48 L292 54 L290 48 L285 47 L290 45 Z" fill="#bff3ff" opacity=".55" style="animation-delay:2.32s;animation-duration:2.30s"/>
+<circle class="tw" cx="113" cy="193" r="1.9" fill="#9fe9ff" style="animation-delay:1.27s;animation-duration:2.83s"/>
+<path class="tw" d="M113 186 L115 191 L120 193 L115 194 L113 200 L112 194 L106 193 L112 191 Z" fill="#9fe9ff" opacity=".55" style="animation-delay:1.27s;animation-duration:2.83s"/>
+<circle class="tw" cx="798" cy="99" r="1.2" fill="#ffcf6b" style="animation-delay:0.52s;animation-duration:3.75s"/>
+<circle class="tw" cx="550" cy="267" r="0.8" fill="#ffffff" style="animation-delay:1.83s;animation-duration:4.60s"/>
+<circle class="tw" cx="1177" cy="34" r="1" fill="#9fe9ff" style="animation-delay:1.06s;animation-duration:4.44s"/>
+<circle class="tw" cx="1043" cy="253" r="1.2" fill="#ffd0f6" style="animation-delay:0.63s;animation-duration:4.20s"/>
+<circle class="tw" cx="837" cy="180" r="2.4" fill="#9fe9ff" style="animation-delay:0.03s;animation-duration:4.16s"/>
+<path class="tw" d="M837 173 L839 179 L844 180 L839 182 L837 187 L835 182 L830 180 L835 179 Z" fill="#9fe9ff" opacity=".55" style="animation-delay:0.03s;animation-duration:4.16s"/>
+<circle class="tw" cx="366" cy="194" r="1" fill="#ffd0f6" style="animation-delay:0.46s;animation-duration:2.46s"/>
+<circle class="tw" cx="662" cy="88" r="1.9" fill="#bff3ff" style="animation-delay:2.87s;animation-duration:2.69s"/>
+<path class="tw" d="M662 81 L664 86 L669 88 L664 90 L662 95 L660 90 L655 88 L660 86 Z" fill="#bff3ff" opacity=".55" style="animation-delay:2.87s;animation-duration:2.69s"/>
+<circle class="tw" cx="756" cy="86" r="1.5" fill="#ffd0f6" style="animation-delay:3.62s;animation-duration:4.23s"/>
+<circle class="tw" cx="125" cy="129" r="1.2" fill="#ffffff" style="animation-delay:0.01s;animation-duration:4.05s"/>
+<circle class="tw" cx="760" cy="85" r="2.4" fill="#ffcf6b" style="animation-delay:2.21s;animation-duration:3.23s"/>
+<path class="tw" d="M760 78 L761 84 L767 85 L761 87 L760 92 L758 87 L753 85 L758 84 Z" fill="#ffcf6b" opacity=".55" style="animation-delay:2.21s;animation-duration:3.23s"/>
+<circle class="tw" cx="29" cy="34" r="2.4" fill="#bff3ff" style="animation-delay:2.18s;animation-duration:4.20s"/>
+<path class="tw" d="M29 27 L31 33 L36 34 L31 36 L29 41 L28 36 L22 34 L28 33 Z" fill="#bff3ff" opacity=".55" style="animation-delay:2.18s;animation-duration:4.20s"/>
+<circle class="tw" cx="696" cy="54" r="1" fill="#ffffff" style="animation-delay:1.23s;animation-duration:4.36s"/>
+<circle class="tw" cx="945" cy="248" r="1.2" fill="#bff3ff" style="animation-delay:2.73s;animation-duration:3.80s"/>
+<circle class="tw" cx="430" cy="166" r="1.5" fill="#9fe9ff" style="animation-delay:3.00s;animation-duration:4.42s"/>
+<circle class="tw" cx="294" cy="58" r="1" fill="#ffcf6b" style="animation-delay:0.10s;animation-duration:3.97s"/>
+<circle class="tw" cx="405" cy="267" r="2.4" fill="#bff3ff" style="animation-delay:1.07s;animation-duration:4.09s"/>
+<path class="tw" d="M405 260 L406 266 L412 267 L406 269 L405 274 L403 269 L398 267 L403 266 Z" fill="#bff3ff" opacity=".55" style="animation-delay:1.07s;animation-duration:4.09s"/>
+<circle class="tw" cx="144" cy="251" r="1.5" fill="#bff3ff" style="animation-delay:0.80s;animation-duration:4.40s"/>
+<circle class="tw" cx="425" cy="237" r="1" fill="#bff3ff" style="animation-delay:0.09s;animation-duration:2.66s"/>
+<circle class="tw" cx="400" cy="249" r="1.2" fill="#ffd0f6" style="animation-delay:2.57s;animation-duration:3.16s"/>
+<circle class="tw" cx="1160" cy="160" r="0.8" fill="#ffffff" style="animation-delay:3.51s;animation-duration:2.83s"/>
+<circle class="tw" cx="694" cy="282" r="0.8" fill="#ffffff" style="animation-delay:2.39s;animation-duration:3.03s"/>
+<circle class="tw" cx="933" cy="133" r="1.9" fill="#ffffff" style="animation-delay:1.54s;animation-duration:3.58s"/>
+<path class="tw" d="M933 126 L935 131 L940 133 L935 134 L933 140 L932 134 L926 133 L932 131 Z" fill="#ffffff" opacity=".55" style="animation-delay:1.54s;animation-duration:3.58s"/>
+<circle class="tw" cx="314" cy="207" r="0.8" fill="#9fe9ff" style="animation-delay:3.70s;animation-duration:3.49s"/>
+<circle class="tw" cx="855" cy="216" r="2.4" fill="#bff3ff" style="animation-delay:1.46s;animation-duration:2.37s"/>
+<path class="tw" d="M855 209 L857 214 L862 216 L857 217 L855 223 L854 217 L848 216 L854 214 Z" fill="#bff3ff" opacity=".55" style="animation-delay:1.46s;animation-duration:2.37s"/>
+<circle class="tw" cx="791" cy="104" r="1.2" fill="#ffffff" style="animation-delay:2.88s;animation-duration:2.92s"/>
+<circle class="tw" cx="378" cy="125" r="1.5" fill="#ffd0f6" style="animation-delay:2.22s;animation-duration:2.66s"/>
+<circle class="tw" cx="792" cy="117" r="2.4" fill="#bff3ff" style="animation-delay:2.46s;animation-duration:2.92s"/>
+<path class="tw" d="M792 110 L794 116 L799 117 L794 119 L792 124 L790 119 L785 117 L790 116 Z" fill="#bff3ff" opacity=".55" style="animation-delay:2.46s;animation-duration:2.92s"/>
+
+<line x1="90" y1="96" x2="1110" y2="96" stroke="url(#line)" stroke-width="1.5" stroke-dasharray="3 11" class="dashmove"/>
+<path class="floaty" style="animation-delay:0.00s" d="M150 65 L163 78 L150 91 L137 78 Z" fill="none" stroke="#7fe3ff" stroke-width="2"/><circle class="floaty" style="animation-delay:0.55s" cx="238" cy="132" r="10" fill="none" stroke="#ffcf6b" stroke-width="2"/><circle cx="238" cy="132" r="2.4" fill="#ffcf6b"/><path class="floaty" style="animation-delay:1.10s" d="M330 57 L339 75 L321 75 Z" fill="none" stroke="#ff7ae8" stroke-width="2" stroke-linejoin="round"/><path class="floaty" style="animation-delay:1.65s" d="M870 56 L880 66 L870 76 L860 66 Z" fill="none" stroke="#7dffb2" stroke-width="2"/><path class="floaty" style="animation-delay:2.20s" d="M962 119 L975 145 L949 145 Z" fill="none" stroke="#7fe3ff" stroke-width="2" stroke-linejoin="round"/><circle class="floaty" style="animation-delay:2.75s" cx="1050" cy="78" r="9" fill="none" stroke="#ffcf6b" stroke-width="2"/><circle cx="1050" cy="78" r="2.4" fill="#ffcf6b"/><circle class="floaty" style="animation-delay:3.30s" cx="420" cy="140" r="7" fill="none" stroke="#c86bff" stroke-width="2"/><circle cx="420" cy="140" r="2.4" fill="#c86bff"/><path class="floaty" style="animation-delay:3.85s" d="M780 133 L787 140 L780 147 L773 140 Z" fill="none" stroke="#7fe3ff" stroke-width="2"/><path class="arc" style="animation-delay:0.0s" d="M562 60 A58 58 0 0 0 562 132" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path class="arc" style="animation-delay:0.7s" d="M562 41 A88 88 0 0 0 562 151" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path class="arc" style="animation-delay:1.4s" d="M562 23 A118 118 0 0 0 562 169" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path class="arc" style="animation-delay:0.0s" d="M638 60 A58 58 0 0 1 638 132" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path class="arc" style="animation-delay:0.7s" d="M638 41 A88 88 0 0 1 638 151" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path class="arc" style="animation-delay:1.4s" d="M638 23 A118 118 0 0 1 638 169" fill="none" stroke="#7fe3ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<circle cx="600" cy="96" r="20" fill="none" stroke="#7fe3ff" stroke-width="2">
+<animate attributeName="r" values="20;150" dur="4s" begin="0s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".75;0" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
+<circle cx="600" cy="96" r="20" fill="none" stroke="#ff7ae8" stroke-width="2">
+<animate attributeName="r" values="20;150" dur="4s" begin="1.33s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".75;0" dur="4s" begin="1.33s" repeatCount="indefinite"/></circle>
+<circle cx="600" cy="96" r="20" fill="none" stroke="#ffcf6b" stroke-width="2">
+<animate attributeName="r" values="20;150" dur="4s" begin="2.66s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".75;0" dur="4s" begin="2.66s" repeatCount="indefinite"/></circle>
+
+<g class="pulse">
+<circle cx="600" cy="96" r="42" fill="url(#orb)"/>
+<circle cx="600" cy="96" r="42" fill="none" stroke="#ffd0f6" stroke-width="1.5" opacity=".8"/>
+<path d="M568 96 Q600 66 632 96 Q600 126 568 96 Z" fill="#0a1224" opacity=".88"/>
+<circle cx="600" cy="96" r="11" fill="#7fe3ff"><animate attributeName="r" values="9;13;9" dur="3.2s" repeatCount="indefinite"/></circle>
+<circle cx="604" cy="92" r="3.5" fill="#ffffff"/>
+<path d="M582 60 Q600 38 618 60" fill="none" stroke="#ffcf6b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="42" r="4" fill="#ffcf6b"/>
+</g>
+<g class="word" style="animation-delay:0s">
+<text x="600" y="196" text-anchor="middle" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="34" font-weight="700" fill="#bff3ff">shia.</text>
+<text x="600" y="218" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#8fa2c8">HELLO</text></g>
+<g class="word" style="animation-delay:3s">
+<text x="600" y="196" text-anchor="middle" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="34" font-weight="700" fill="#bff3ff">faamat</text>
+<text x="600" y="218" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#8fa2c8">CRYSTAL</text></g>
+<g class="word" style="animation-delay:6s">
+<text x="600" y="196" text-anchor="middle" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="34" font-weight="700" fill="#bff3ff">khumithi</text>
+<text x="600" y="218" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#8fa2c8">FIRE</text></g>
+<g class="word" style="animation-delay:9s">
+<text x="600" y="196" text-anchor="middle" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="34" font-weight="700" fill="#bff3ff">mat lie laa</text>
+<text x="600" y="218" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#8fa2c8">WHAT IS THIS?</text></g>
+
+<text x="600" y="256" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#ffffff"><tspan class="phrase" fill="#7fe3ff">No translator.</tspan><tspan dx="14" class="phrase" style="animation-delay:2s" fill="#ffcf6b">No dictionary.</tspan><tspan dx="14" class="phrase" style="animation-delay:4s" fill="#ff7ae8">No walkthrough.</tspan></text>
+<text x="600" y="282" text-anchor="middle" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="12" letter-spacing="3" fill="#8fa2c8">SEED 42 &#183; SHOUMEXAAT &#183; REAL WORDS FROM THE GAME</text>
+
+</svg>

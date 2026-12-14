@@ -33,6 +33,10 @@
 
 </div>
 
+<div align="center">
+<img src="docs/readme/signal-hero.svg" alt="Animated alien signal waves and morphing seed-42 words — shia, faamat, khumithi, mat lie laa — over a twinkling starfield: No translator. No dictionary. No walkthrough." width="100%">
+</div>
+
 <br>
 
 <div align="center">
@@ -83,6 +87,10 @@ You learn it the way a child would — by pointing, listening and guessing — t
 
 *"Will you remember us?"* is the last thing the alien asks you. Here it is in eight languages, each generated from a different seed by this engine. Count the word orders.
 
+<div align="center">
+<img src="docs/readme/word-order-orbit.svg" alt="Animated subject, verb and object nodes with a travelling signal pulse, as the six possible word orders — SVO, SOV, VSO, VOS, OVS, OSV — light up in turn" width="100%">
+</div>
+
 | Seed | Language | Speaker | Word order | *"Will you remember us?"* | *"I will remember you."* |
 |:-:|---|---|:-:|---|---|
 | `42` | **Shoumexaat** | Xaase | VSO | `mat tse xaat she qut` | `tse xaat shut she` |
@@ -119,6 +127,10 @@ That exchange is real gameplay from seed 42. On your seed, every word is differe
 ---
 
 ## 🎯 Five missions. Four endings. One question.
+
+<div align="center">
+<img src="docs/readme/four-endings.svg" alt="Animated signal paths from one glowing source to the four endings — Kinship, The Envoy, Friends Without Words and Static — each lighting up in turn" width="100%">
+</div>
 
 | | Mission | What it asks of you |
 |:-:|---|---|
